@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virgin Adventures - Maho Bay, St. John</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; background-color: #fdfdfd; color: #475569; }
+        h1, h2, h3, h4, .font-display { font-family: 'Playfair Display', serif; }
+        #navbar { transition: background-color 0.4s ease-in-out, box-shadow 0.4s ease-in-out; }
+        .nav-link { position: relative; transition: color 0.2s ease; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 50%; background-color: #10b981; transition: all 0.3s ease; transform: translateX(-50%); }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .hero-section { height: 100vh; background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.2)), url('https://images.unsplash.com/photo-1590591184835-3c3283c82a31?q=80&w=2070&auto=format&fit=crop'); background-size: cover; background-position: center; }
+        .content-section { padding-top: 6rem; padding-bottom: 6rem; }
+        .section-title { color: #1e293b; }
+        .input-field, .select-field, .textarea-field { border-color: #cbd5e1; transition: all 0.2s; }
+        .input-field:focus, .select-field:focus, .textarea-field:focus { border-color: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); outline: none; }
+        .fade-in-up { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+        .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+        .accordion-button svg { transition: transform 0.3s ease; }
+        /* E-commerce & Cart Styles */
+        .menu-card { transition: all 0.3s ease; }
+        .menu-card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05); }
+        #cart-modal { transition: opacity 0.3s ease; }
+        #cart-modal-content { transition: transform 0.3s ease; }
+
+        /* Custom Calendar Styles */
+        .calendar-day { transition: all 0.2s ease; }
+        .day-in-range { background-color: #d1fae5; }
+        .high-season-rate { background-color: #fee2e2; } /* red-100 */
+        .mid-season-rate { background-color: #fef3c7; } /* yellow-100 */
+        .low-season-rate { background-color: #dcfce7; } /* green-100 */
+        .off-season-rate, .fully-booked { background-color: #f1f5f9; color: #9ca3af; cursor: not-allowed; text-decoration: line-through; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 1. Global Navigation Bar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 text-white bg-black/20">
+        <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-24">
+                <a href="#" onclick="showView('home-view')" class="flex items-center space-x-3">
+                    <svg class="h-10 w-10 text-emerald-400" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 22H22L12 2Z" fill="currentColor" fill-opacity="0.2"/><path d="M12 2L2 22H22L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 22C12 22 14.5 16.5 18 13C19.8245 11.1085 22 12 22 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12 22C12 22 9.5 16.5 6 13C4.17551 11.1085 2 12 2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    <span class="text-3xl font-display tracking-tight">Virgin Adventures</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-8 text-sm font-semibold tracking-wider uppercase">
+                    <button id="nav-home" class="nav-link" onclick="showView('home-view')">Home</button>
+                    <button id="nav-glamping" class="nav-link" onclick="showView('glamping-view')">Sanctuaries</button>
+                    <button id="nav-tours" class="nav-link" onclick="showView('tours-view')">Tours</button>
+                    <button id="nav-yoga" class="nav-link" onclick="showView('yoga-view')">Yoga</button>
+                    <button id="nav-events" class="nav-link" onclick="showView('events-view')">Private Events</button>
+                    <button id="nav-food-stand" class="nav-link" onclick="showView('food-stand-view')">The Virgin Snack Shack</button>
+                    <button id="nav-social-club" class="nav-link" onclick="showView('social-club-view')">The Virgin Social Club</button>
+                    <button id="nav-about" class="nav-link" onclick="showView('about-view')">About</button>
+                    <button id="nav-contact" class="nav-link" onclick="showView('contact-view')">Contact</button>
+                </div>
+                 <!-- Right side nav items -->
+                <div class="hidden md:flex items-center space-x-4">
+                     <button onclick="toggleCart(true)" class="relative text-inherit hover:text-emerald-400 transition-colors p-2">
+                         <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 20 20" fill="currentColor"><path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" /></svg>
+                         <span id="cart-count" class="absolute top-0 right-0 block h-5 w-5 rounded-full bg-emerald-500 text-white text-xs flex items-center justify-center hidden">0</span>
+                    </button>
+                    <a href="#" onclick="showView('booking-view')" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-6 rounded-full transition duration-300 shadow-md hover:shadow-lg">
+                        Book Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content Container -->
+    <main>
+        <!-- A. HOME / LANDING PAGE VIEW -->
+        <section id="home-view" class="page-view">
+            <div class="hero-section flex items-center justify-center text-center text-white">
+                <div class="fade-in-up">
+                    <h1 class="text-6xl md:text-8xl font-display leading-tight drop-shadow-lg">An Escape for the Soul</h1>
+                    <p class="mt-4 text-lg md:text-xl max-w-2xl mx-auto drop-shadow-md font-light">Discover the harmony of luxury and nature in Maho Bay, St. John.</p>
+                    <button onclick="showView('glamping-view')" class="mt-10 bg-white text-slate-800 font-bold py-4 px-10 rounded-full transition duration-300 transform hover:scale-105 shadow-xl">
+                        Explore Our Sanctuaries
+                    </button>
+                </div>
+            </div>
+
+            <!-- Intro Section -->
+            <div class="bg-white content-section">
+                <div class="max-w-4xl mx-auto text-center fade-in-up">
+                    <h2 class="text-5xl md:text-6xl font-display section-title">Your Island Story Begins Here</h2>
+                    <p class="mt-6 text-lg text-slate-600 leading-relaxed">Virgin Adventures is more than a destination; it's a curated experience. Greet the day with incredible sunrise views overlooking Coral Bay and bid it farewell with spectacular sunsets over Maho Bay. We weave together upscale comfort, holistic wellness, and sophisticated social connection to create a sanctuary where you can truly disconnect to reconnect. Your unforgettable escape awaits.</p>
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="bg-slate-50 content-section">
+                <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                        <div class="text-center fade-in-up" style="transition-delay: 100ms;">
+                            <img src="https://images.unsplash.com/photo-1606073832862-a5df393b53a5?q=80&w=1974&auto=format&fit=crop" class="rounded-lg shadow-lg mb-6 w-full h-80 object-cover" alt="Luxury Glamping Tent Interior">
+                            <h3 class="text-3xl font-display text-slate-800">Sanctuaries</h3>
+                            <p class="mt-2 text-slate-600">Private sanctuaries that blend wilderness with refined comfort and amenities.</p>
+                            <button class="mt-5 font-semibold text-emerald-600 hover:text-emerald-500 tracking-wider" onclick="showView('glamping-view')">EXPLORE &rarr;</button>
+                        </div>
+                        <div class="text-center fade-in-up" style="transition-delay: 200ms;">
+                            <img src="https://images.unsplash.com/photo-1532386222633-9c4c47201c1f?q=80&w=2070&auto=format&fit=crop" class="rounded-lg shadow-lg mb-6 w-full h-80 object-cover" alt="Jeep on a scenic tour">
+                            <h3 class="text-3xl font-display text-slate-800">Curated Tours</h3>
+                            <p class="mt-2 text-slate-600">Discover the island's hidden gems with our exclusive land and sea excursions.</p>
+                            <button class="mt-5 font-semibold text-emerald-600 hover:text-emerald-500 tracking-wider" onclick="showView('tours-view')">DISCOVER &rarr;</button>
+                        </div>
+                        <div class="text-center fade-in-up" style="transition-delay: 300ms;">
+                            <img src="https://images.unsplash.com/photo-1543269664-76bc3997d9ea?q=80&w=2070&auto=format&fit=crop" class="rounded-lg shadow-lg mb-6 w-full h-80 object-cover" alt="People socializing at an event">
+                            <h3 class="text-3xl font-display text-slate-800">The Virgin Social Club</h3>
+                            <p class="mt-2 text-slate-600">An exclusive hub for wellness, curated beverages, and community connection.</p>
+                            <button class="mt-5 font-semibold text-emerald-600 hover:text-emerald-500 tracking-wider" onclick="showView('social-club-view')">JOIN US &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- B. GLAMPING VIEW -->
+        <section id="glamping-view" class="page-view hidden content-section">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 fade-in-up">
+                <div class="text-center mb-12">
+                    <h2 class="text-5xl font-display section-title">Upscale Glamping: The Art of Island Escape</h2>
+                    <p class="mt-4 text-lg text-slate-600 max-w-4xl mx-auto">Trade the ordinary for the extraordinary. We have redefined the island getaway, blending the serenity of the St John USVI wilderness with the uncompromising comfort of upscale lodging. This is glamping for the discerning traveler who seeks both adventure and luxury.</p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1593955099354-e074087b282e?q=80&w=2070&auto=format&fit=crop" class="rounded-lg shadow-xl w-full h-auto object-cover mb-12" alt="Stylish interior of a glamping tent">
+                <div class="prose prose-lg max-w-none text-slate-600 leading-relaxed">
+                    <h3 class="text-3xl font-display text-slate-800">Your Canvas Tent Sanctuary</h3>
+                    <p>Our 6 custom-designed canvas tents are elevated on solid platforms, offering stability and privacy while maximizing the island views. Step inside to find a true sanctuary, thoughtfully furnished to maximize comfort, and designed with uncompromising privacy in mind:</p>
+                    <ul class="list-disc pl-5 space-y-2 mt-4">
+                        <li><strong>Personal Climate Control:</strong> Your comfort is paramount. Each tent is equipped with its own silent, remote-controlled mini-split air conditioning system, allowing you to create your perfect indoor climate day or night.</li>
+                        <li><strong>Private En-Suite Bathroom:</strong> Enjoy the ultimate convenience with a full private bathroom featuring a hot water shower and a state-of-the-art, eco-friendly incinerating toilet.</li>
+                        <li><strong>Premium Sleep:</strong> Sink into a Queen-sized bed outfitted with high-quality linens and plush bedding.</li>
+                        <li><strong>Refined Touches:</strong> Each tent features ambient lighting, personal power outlets, and stylish, durable furnishings.</li>
+                        <li><strong>Pet Welcome:</strong> Our sites are explicitly pet-friendly, ensuring your dog enjoys the escape as much as you do.</li>
+                    </ul>
+                    <h3 class="text-3xl font-display text-slate-800 mt-10">An Environment Designed for Beauty</h3>
+                    <p>We have invested significantly in transforming our campground into an aesthetic retreat:</p>
+                    <ul class="list-disc pl-5 space-y-2 mt-4">
+                        <li><strong>Lush Landscaping:</strong> Navigate pathways bordered by native flora, designed to enhance privacy and immerse you in the island's natural splendor.</li>
+                        <li><strong>Aesthetic Lighting:</strong> As the sun sets, the campground comes alive with elegant accent lighting, casting a warm, sophisticated glow that creates a truly magical atmosphere.</li>
+                    </ul>
+                    <h3 class="text-3xl font-display text-slate-800 mt-10">Exclusive Member Benefits</h3>
+                    <p>Your glamping reservation automatically grants you a temporary membership to our Virgin Social Club. This is your key to accessing our patio lounge, enjoying curated beverages, and utilizing the exclusive, fenced-in Dog Park for safe, off-leash play. Experience the U.S. Virgin Islands in style—where wellness, comfort, and community meet under the stars.</p>
+                    <div class="mt-12 text-center">
+                        <button onclick="showView('booking-view')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-10 rounded-lg transition text-lg shadow-md hover:shadow-xl">
+                            Book Your Stay
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- C. TOURS & ACTIVITIES HUB VIEW -->
+        <section id="tours-view" class="page-view hidden content-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 fade-in-up">
+                <div class="text-center">
+                    <h2 class="text-5xl font-display section-title">Island Adventures, Curated For You</h2>
+                    <p class="mt-4 text-lg text-slate-600 max-w-3xl mx-auto">From the turquoise waters of the coast to the lush trails of the National Park, discover the soul of St. John with our exclusive guided tours.</p>
+                </div>
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <button onclick="showView('island-discovery-view')" class="text-left bg-white rounded-lg shadow-lg overflow-hidden transform hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 focus:outline-none">
+                        <img src="https://images.unsplash.com/photo-1617289732454-034335a4d045?q=80&w=2070&auto=format&fit=crop" class="w-full h-72 object-cover" alt="4x4 Island Tour">
+                        <div class="p-8">
+                            <h3 class="text-3xl font-display text-slate-800">4x4 Island Discovery</h3>
+                            <p class="mt-2 text-slate-600">Explore scenic overlooks, hidden beaches, and historic ruins off the beaten path.</p>
+                        </div>
+                    </button>
+                    <button onclick="showView('goboat-adventure-view')" class="text-left bg-white rounded-lg shadow-lg overflow-hidden transform hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 focus:outline-none">
+                        <img src="https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?q=80&w=1928&auto=format&fit=crop" class="w-full h-72 object-cover" alt="GoBoat Coastal Adventure">
+                        <div class="p-8">
+                            <h3 class="text-3xl font-display text-slate-800">GoBoat Coastal Adventure</h3>
+                            <p class="mt-2 text-slate-600">Captain your own eco-friendly boat and explore the stunning coastline at your own pace.</p>
+                        </div>
+                    </button>
+                    <button onclick="showView('national-park-hike-view')" class="text-left bg-white rounded-lg shadow-lg overflow-hidden transform hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 focus:outline-none">
+                        <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=2070&auto=format&fit=crop" class="w-full h-72 object-cover" alt="National Park Hike">
+                        <div class="p-8">
+                            <h3 class="text-3xl font-display text-slate-800">National Park Guided Hike</h3>
+                            <p class="mt-2 text-slate-600">Immerse yourself in pristine beauty and learn about the island's unique flora and fauna.</p>
+                        </div>
+                    </button>
+                    <button onclick="showView('stargazing-tour-view')" class="text-left bg-white rounded-lg shadow-lg overflow-hidden transform hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 focus:outline-none">
+                        <img src="https://images.unsplash.com/photo-1444703686981-a3abbc4d423f?q=80&w=2070&auto=format&fit=crop" class="w-full h-72 object-cover" alt="Stargazing Tour">
+                        <div class="p-8">
+                            <h3 class="text-3xl font-display text-slate-800">Celestial Stargazing Tour</h3>
+                            <p class="mt-2 text-slate-600">Discover the breathtaking celestial canopy with our expert-guided stargazing tour.</p>
+                        </div>
+                    </button>
+                    <button onclick="showView('snorkel-tour-view')" class="text-left bg-white rounded-lg shadow-lg overflow-hidden transform hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 focus:outline-none md:col-span-1 lg:col-span-1">
+                        <img src="https://images.unsplash.com/photo-1577717903337-7a87c10b89a7?q=80&w=2070&auto=format&fit=crop" class="w-full h-72 object-cover" alt="Snorkeling in clear water">
+                        <div class="p-8">
+                            <h3 class="text-3xl font-display text-slate-800">Snorkel & Marine Life Tours</h3>
+                            <p class="mt-2 text-slate-600">Explore the vibrant underwater world of the U.S. Virgin Islands National Park.</p>
+                        </div>
+                    </button>
+                </div>
+                <div class="mt-12 text-center">
+                    <button onclick="showView('tour-info-view')" class="text-slate-600 hover:text-emerald-700 font-semibold transition text-lg">View General Tour Info & Policies &rarr;</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- C1-C5. INDIVIDUAL TOUR VIEWS -->
+        <section id="island-discovery-view" class="page-view hidden content-section fade-in-up">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8"><button onclick="showView('tours-view')" class="font-semibold text-emerald-600 hover:text-emerald-800">&larr; Back to All Tours</button></div>
+                <img src="https://images.unsplash.com/photo-1617289732454-034335a4d045?q=80&w=2070&auto=format&fit=crop" class="w-full h-auto max-h-[500px] object-cover rounded-lg shadow-xl mb-8" alt="Scenic overlook during a 4x4 tour">
+                <h2 class="text-5xl font-display section-title">4x4 Island Discovery Tour</h2>
+                <div class="mt-6 prose prose-lg max-w-none text-slate-600 leading-relaxed"><p>Get behind the wheel of our custom 4x4 Jeeps and explore the parts of St. John that few get to see. Our expert guides will lead you on an unforgettable journey through rugged trails to breathtaking scenic overlooks, secluded beaches, and fascinating historic sugar mill ruins. This tour is perfect for adventurous spirits looking to discover the island's authentic, untamed beauty. We'll provide the vehicle, the route, and the local knowledge; you just need to bring your camera and sense of adventure.</p></div>
+                <div class="mt-10"><button onclick="showView('contact-view')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-lg transition text-lg">Book This Tour</button></div>
+                <div class="mt-4 text-center">
+                    <button onclick="showView('tour-info-view')" class="text-slate-600 hover:text-emerald-700 font-semibold transition">View General Tour Info &rarr;</button>
+                </div>
+            </div>
+        </section>
+        <section id="goboat-adventure-view" class="page-view hidden content-section fade-in-up">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8"><button onclick="showView('tours-view')" class="font-semibold text-emerald-600 hover:text-emerald-800">&larr; Back to All Tours</button></div>
+                <img src="https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?q=80&w=1928&auto=format&fit=crop" class="w-full h-auto max-h-[500px] object-cover rounded-lg shadow-xl mb-8" alt="GoBoat in a secluded cove">
+                <h2 class="text-5xl font-display section-title">GoBoat Coastal Adventure</h2>
+                <div class="mt-6 prose prose-lg max-w-none text-slate-600 leading-relaxed"><p>Become the captain of your own adventure! Our eco-friendly, solar-powered GoBoats allow you to explore the stunning coastline of St. John at your own leisure. Chart a course to discover private coves, vibrant coral reefs teeming with marine life, and beaches accessible only by sea. We provide the easy-to-operate boat, a map of local highlights, coolers, and top-quality snorkeling gear. It's the ultimate day of freedom on the water.</p>
+                    <h3 class="text-3xl font-display text-slate-800 mt-10">Rental Pricing</h3>
+                    <ul class="list-disc pl-5 mt-4">
+                        <li><strong>Hourly:</strong> $30 per hour</li>
+                        <li><strong>Half Day (4 hours):</strong> $100</li>
+                        <li><strong>Full Day (8 hours):</strong> $150</li>
+                    </ul>
+                </div>
+                <div class="mt-10"><button onclick="showView('contact-view')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-lg transition text-lg">Book This Tour</button></div>
+                <div class="mt-4 text-center">
+                    <button onclick="showView('tour-info-view')" class="text-slate-600 hover:text-emerald-700 font-semibold transition">View General Tour Info &rarr;</button>
+                </div>
+            </div>
+        </section>
+        <section id="national-park-hike-view" class="page-view hidden content-section fade-in-up">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8"><button onclick="showView('tours-view')" class="font-semibold text-emerald-600 hover:text-emerald-800">&larr; Back to All Tours</button></div>
+                <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=2070&auto=format&fit=crop" class="w-full h-auto max-h-[500px] object-cover rounded-lg shadow-xl mb-8" alt="Lush trail in the National Park">
+                <h2 class="text-5xl font-display section-title">National Park Guided Hike</h2>
+                <div class="mt-6 prose prose-lg max-w-none text-slate-600 leading-relaxed">
+                    <p>Step into the emerald heart of the island with a guided hike through the Virgin Islands National Park. Our knowledgeable guides will lead you along lush, shaded trails, sharing fascinating insights into the island's unique tropical flora, diverse fauna, and the rich history of the Taino people and Danish sugar plantations. This immersive experience connects you with the natural soul of St. John and is perfect for nature lovers of all fitness levels.</p>
+                
+                    <h3 class="text-3xl font-display text-slate-800 mt-12">Our Featured Guided Hikes</h3>
+                    <div class="mt-6 space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start"><img src="https://images.unsplash.com/photo-1505717313363-2e2a2405523a?q=80&w=2072&auto=format&fit=crop" class="md:col-span-1 rounded-lg shadow-md" alt="Historic sugar mill ruins on a lush trail"><div class="md:col-span-2"><h4 class="text-2xl font-display text-slate-800">Reef Bay Trail: A Journey Through Time</h4><p>This rewarding hike descends through a verdant forest, leading you past the historic ruins of Danish sugar plantations and mysterious ancient Taino petriglyphs. Your journey concludes at a serene, secluded beach. It's a captivating blend of nature and history.</p><p class="text-sm mt-2"><strong>Details:</strong> Approx. 4.4 miles round-trip | Moderate to Strenuous</p></div></div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start"><img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?q=80&w=2070&auto=format&fit=crop" class="md:col-span-1 rounded-lg shadow-md" alt="Dramatic coastal cliffs and turquoise water"><div class="md:col-span-2"><h4 class="text-2xl font-display text-slate-800">Ram Head Trail: A Coastal Spectacle</h4><p>For breathtaking panoramic views of the Caribbean Sea, this trail is unmatched. Traverse a unique dry forest landscape and rocky paths to a dramatic cliffside overlook. The stunning vistas of turquoise water and distant islands make this a favorite for photographers and adventurers alike.</p><p class="text-sm mt-2"><strong>Details:</strong> Approx. 2.3 miles round-trip | Moderate</p></div></div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start"><img src="https://images.unsplash.com/photo-1518479322449-c6a61754324c?q=80&w=1964&auto=format&fit=crop" class="md:col-span-1 rounded-lg shadow-md" alt="Secluded white sand beach like Honeymoon Beach"><div class="md:col-span-2"><h4 class="text-2xl font-display text-slate-800">Lind Point Trail: Beaches & Bays</h4><p>An accessible and scenic hike that connects the National Park Visitor Center to the world-renowned Honeymoon and Solomon beaches. Enjoy beautiful coastal views, walk through shaded forests, and be rewarded with a dip in the calm, crystal-clear waters.</p><p class="text-sm mt-2"><strong>Details:</strong> Approx. 2.0 miles round-trip | Easy to Moderate</p></div></div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start"><img src="https://images.unsplash.com/photo-1621849405232-2f3b7d7f7e27?q=80&w=2070&auto=format&fit=crop" class="md:col-span-1 rounded-lg shadow-md" alt="Overlook of Cruz Bay from a high vantage point"><div class="md:col-span-2"><h4 class="text-2xl font-display text-slate-800">Caneel Hill Trail: The Summit View</h4><p>A challenging but rewarding climb through tropical forests to one of the best viewpoints on the island. From the summit, you're treated to a stunning panoramic vista of Cruz Bay, the neighboring British Virgin Islands, and the vast Caribbean Sea.</p><p class="text-sm mt-2"><strong>Details:</strong> Approx. 4.0 miles round-trip | Strenuous</p></div></div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start"><img src="https://images.unsplash.com/photo-1616781296065-a13b692b9638?q=80&w=2070&auto=format&fit=crop" class="md:col-span-1 rounded-lg shadow-md" alt="Lush greenery and ruins at Cinnamon Bay"><div class="md:col-span-2"><h4 class="text-2xl font-display text-slate-800">Cinnamon Bay Trail: A Walk Through History</h4><p>This moderately challenging loop immerses you in the heart of the National Park. The trail winds through lush forests, past the fascinating ruins of a Danish sugar plantation, and showcases the diverse ecosystems that make St. John so unique.</p><p class="text-sm mt-2"><strong>Details:</strong> Approx. 1.9 miles round-trip | Moderate</p></div></div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start"><img src="https://images.unsplash.com/photo-1604928148152-45ff3f69b56f?q=80&w=2070&auto=format&fit=crop" class="md:col-span-1 rounded-lg shadow-md" alt="Ancient petroglyph rock carvings in a forest"><div class="md:col-span-2"><h4 class="text-2xl font-display text-slate-800">Petroglyph Trail: Whispers of the Ancients</h4><p>A magical journey into the island's deep past. This trail leads you through a serene forest to a waterfall pool where you can witness the ancient Taino petroglyphs carved into the rocks—a sacred and powerful connection to the island's first inhabitants.</p><p class="text-sm mt-2"><strong>Details:</strong> Approx. 1.5 miles round-trip | Easy to Moderate</p></div></div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start"><img src="https://images.unsplash.com/photo-1603932585257-550964175513?q=80&w=2070&auto=format&fit=crop" class="md:col-span-1 rounded-lg shadow-md" alt="Coastal path along Leinster Bay"><div class="md:col-span-2"><h4 class="text-2xl font-display text-slate-800">Leinster Bay Trail: A Coastal Stroll</h4><p>An easy and beautiful coastal walk perfect for all ages. The trail follows the shoreline, offering gorgeous views of mangroves and access to some of the island’s best snorkeling, culminating near the iconic Waterlemon Cay.</p><p class="text-sm mt-2"><strong>Details:</strong> Approx. 1.9 miles round-trip | Easy</p></div></div>
+                    </div>
+                </div>
+                <div class="mt-12 text-center">
+                    <button onclick="showView('contact-view')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-lg transition text-lg">Book Your Guided Hike</button>
+                    <div class="mt-4">
+                        <button onclick="showView('tour-info-view')" class="text-slate-600 hover:text-emerald-700 font-semibold transition">View General Tour Info &rarr;</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="stargazing-tour-view" class="page-view hidden content-section fade-in-up">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8"><button onclick="showView('tours-view')" class="font-semibold text-emerald-600 hover:text-emerald-800">&larr; Back to All Tours</button></div>
+                <img src="https://images.unsplash.com/photo-1444703686981-a3abbc4d423f?q=80&w=2070&auto=format&fit=crop" class="w-full h-auto max-h-[500px] object-cover rounded-lg shadow-xl mb-8" alt="Milky Way over St. John">
+                <h2 class="text-5xl font-display section-title">Celestial Stargazing Tour</h2>
+                <div class="mt-6 prose prose-lg max-w-none text-slate-600 leading-relaxed"><p>When the sun sets on St. John, a truly spectacular show begins. Far from city lights, the island's dark skies reveal a breathtaking celestial canopy. Join our expert guides for an unforgettable stargazing tour. We’ll take you to a secluded spot, provide comfortable seating and telescopes, and guide you through the constellations, planets, and nebulae visible in our pristine night sky. It's a magical and humbling experience that connects you with the cosmos.</p></div>
+                <div class="mt-10"><button onclick="showView('contact-view')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-lg transition text-lg">Book This Tour</button></div>
+                <div class="mt-4 text-center">
+                    <button onclick="showView('tour-info-view')" class="text-slate-600 hover:text-emerald-700 font-semibold transition">View General Tour Info &rarr;</button>
+                </div>
+            </div>
+        </section>
+        <section id="snorkel-tour-view" class="page-view hidden content-section fade-in-up">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8"><button onclick="showView('tours-view')" class="font-semibold text-emerald-600 hover:text-emerald-800">&larr; Back to All Tours</button></div>
+                <img src="https://images.unsplash.com/photo-1577717903337-7a87c10b89a7?q=80&w=2070&auto=format&fit=crop" class="w-full h-auto max-h-[500px] object-cover rounded-lg shadow-xl mb-8" alt="Snorkeler over a coral reef">
+                <h2 class="text-5xl font-display section-title">Snorkel & Marine Life Tours</h2>
+                <div class="mt-6 prose prose-lg max-w-none text-slate-600 leading-relaxed">
+                    <p>Immerse yourself in the vibrant underwater world of St. John. With a majority of its surrounding waters protected by the Virgin Islands National Park, the island boasts some of the most pristine and lively coral reefs in the Caribbean. Our guided snorkel tours take you to the best spots to swim alongside graceful sea turtles, spotted eagle rays, and a dazzling array of colorful tropical fish. All tours include top-of-the-line snorkel gear and expert guidance to ensure a safe and unforgettable experience.</p>
+
+                    <h3 class="text-3xl font-display text-slate-800 mt-12">Our Curated Snorkel Adventures</h3>
+                    <div class="mt-6 space-y-8">
+                        <div><h4 class="text-2xl font-display text-slate-800 flex justify-between">Waterlemon Cay Circumnavigation <strong>$95/person</strong></h4><p>Considered by many to be the crown jewel of St. John snorkeling. A short walk along the Leinster Bay trail leads you to a vibrant, flourishing reef surrounding the cay, teeming with large schools of fish, intricate coral formations, and diverse marine life.</p></div>
+                        <div><h4 class="text-2xl font-display text-slate-800 flex justify-between">Trunk Bay's Underwater Trail <strong>$75/person</strong></h4><p>Perfect for beginners and families, this unique snorkel experience features a marked underwater trail that identifies different species of coral and marine life. It's a fun, educational, and beautiful way to explore the world beneath the waves of one of the world's most famous beaches.</p></div>
+                        <div><h4 class="text-2xl font-display text-slate-800 flex justify-between">Maho Bay Turtle Quest <strong>$85/person</strong></h4><p>The calm, shallow seagrass beds of Maho Bay are a favorite feeding ground for green sea turtles. This gentle, relaxing snorkel tour offers an incredible opportunity to observe these magnificent creatures in their natural habitat, along with stingrays and other gentle marine life.</p></div>
+                        <div><h4 class="text-2xl font-display text-slate-800 flex justify-between">Henley Cay Expedition <strong>$110/person</strong></h4><p>A short boat or kayak trip from our shore, Henley Cay offers a more secluded and pristine snorkeling experience. The shallow reefs are known for their spectacular, intricate coral gardens and a high density of colorful reef fish, making it a photographer's dream.</p></div>
+                    </div>
+                </div>
+                <div class="mt-12 text-center">
+                    <button onclick="showView('contact-view')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-lg transition text-lg">Book Your Snorkel Tour</button>
+                    <div class="mt-4">
+                        <button onclick="showView('tour-info-view')" class="text-slate-600 hover:text-emerald-700 font-semibold transition">View General Tour Info &rarr;</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- C6. GENERAL TOUR INFO VIEW (NEW SECTION) -->
+        <section id="tour-info-view" class="page-view hidden content-section fade-in-up">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8"><button onclick="showView('tours-view')" class="font-semibold text-emerald-600 hover:text-emerald-800">&larr; Back to All Tours</button></div>
+                 <h2 class="text-5xl font-display section-title text-center">General Tour Information & Policies</h2>
+                 <p class="mt-4 text-lg text-slate-600 text-center">Everything you need to know to prepare for your adventure with us.</p>
+                <div class="mt-12 space-y-4" id="accordion-container">
+                    <!-- Accordion Item 1 -->
+                    <div class="border rounded-lg bg-white shadow-sm">
+                        <button class="accordion-button w-full flex justify-between items-center text-left p-6 font-display text-xl text-slate-800">
+                            What to Bring
+                            <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content px-6 pb-6 prose max-w-none text-slate-600">
+                            <p>For all our tours, we recommend bringing the following to ensure you have a comfortable and enjoyable experience:</p>
+                            <ul>
+                                <li><strong>Reef-Safe Sunscreen:</strong> To protect both your skin and our delicate marine ecosystems.</li>
+                                <li><strong>Reusable Water Bottle:</strong> Stay hydrated! We have refill stations available.</li>
+                                <li><strong>Hat and Sunglasses:</strong> The Caribbean sun is strong.</li>
+                                <li><strong>Comfortable Footwear:</strong> Closed-toe shoes for hikes, water shoes for marine activities.</li>
+                                <li><strong>Swimsuit and Towel:</strong> For any tour involving water.</li>
+                                <li><strong>Camera or Smartphone:</strong> To capture the beautiful memories.</li>
+                                <li><strong>Small Backpack:</strong> To carry your personal items.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Accordion Item 2 -->
+                    <div class="border rounded-lg bg-white shadow-sm">
+                        <button class="accordion-button w-full flex justify-between items-center text-left p-6 font-display text-xl text-slate-800">
+                            Cancellation Policy
+                            <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content px-6 pb-6 prose max-w-none text-slate-600">
+                            <p>We understand that plans can change. Please review our cancellation policy:</p>
+                            <ul>
+                                <li><strong>Full Refund:</strong> Cancellations made at least 48 hours prior to the scheduled tour time will receive a full refund.</li>
+                                <li><strong>No Refund:</strong> Cancellations made within 48 hours of the tour, or "no-shows," will not be eligible for a refund.</li>
+                                <li><strong>Weather Cancellations:</strong> If we must cancel a tour due to unsafe weather conditions, you will be given the option to reschedule or receive a full refund. We do not cancel for light rain.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Accordion Item 3 -->
+                    <div class="border rounded-lg bg-white shadow-sm">
+                        <button class="accordion-button w-full flex justify-between items-center text-left p-6 font-display text-xl text-slate-800">
+                            Meeting Points & Check-in
+                            <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content px-6 pb-6 prose max-w-none text-slate-600">
+                            <p>Specific meeting points and times will be provided in your booking confirmation email. Please plan to arrive at the designated meeting point at least 15 minutes prior to your tour's departure time to allow for check-in and preparation.</p>
+                            <p>Our main hub and check-in for many tours is located directly at our Virgin Adventures property in Maho Bay. For any questions on the day of your tour, please contact us directly.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- D. YOGA VIEW -->
+        <section id="yoga-view" class="page-view hidden content-section fade-in-up">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h2 class="text-5xl font-display section-title">Island Yoga Sanctuary</h2>
+                    <p class="mt-4 text-lg text-slate-600 max-w-3xl mx-auto">Find your flow surrounded by the sights and sounds of nature. Our open-air yoga deck offers a serene space to connect your mind, body, and spirit.</p>
+                </div>
+
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?q=80&w=1974&auto=format&fit=crop" class="rounded-lg shadow-xl w-full h-auto object-cover" alt="Yoga session on a tropical deck">
+                    <div class="prose prose-lg text-slate-600 leading-relaxed">
+                        <h3 class="text-3xl font-display text-slate-800">Our Offerings</h3>
+                        <p>We offer a variety of classes suitable for all levels, led by experienced instructors who harmonize movement with the natural rhythm of the island.</p>
+                        <ul>
+                            <li><strong>Sunrise Vinyasa:</strong> An energizing flow to awaken your senses as the sun rises over the bay.</li>
+                            <li><strong>Sunset Restorative:</strong> A gentle, meditative practice to unwind and restore as the day comes to a peaceful close.</li>
+                            <li><strong>Mindful Movement:</strong> A beginner-friendly class focusing on alignment, breath, and foundational poses.</li>
+                            <li><strong>Sound Therapy:</strong> Immerse yourself in the healing vibrations of crystal singing bowls and chimes to reduce stress, calm the nervous system, and deepen your meditative state.</li>
+                        </ul>
+                        <p>Private sessions and group bookings are also available upon request, perfect for adding a touch of wellness to your private event or retreat.</p>
+                        <button onclick="showView('contact-view')" class="mt-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-lg transition no-underline shadow-md hover:shadow-xl">Book a Session</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- E. EVENTS VIEW -->
+        <section id="events-view" class="page-view hidden content-section fade-in-up">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h2 class="text-5xl font-display section-title">Host Your Unforgettable Private Event in Paradise</h2>
+                    <p class="mt-4 text-lg text-slate-600 max-w-3xl mx-auto">Our unique blend of natural beauty and upscale amenities provides the perfect backdrop for your special occasion. Let us help you create a truly memorable experience.</p>
+                </div>
+                <div class="mt-16 space-y-16">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                        <img src="https://images.unsplash.com/photo-1520854221256-17452cc3da25?q=80&w=2070&auto=format&fit=crop" alt="Intimate wedding ceremony in a tropical setting" class="rounded-lg shadow-xl w-full h-auto object-cover">
+                        <div>
+                            <h3 class="text-4xl font-display text-slate-800">Weddings & Ceremonies</h3>
+                            <p class="mt-4 text-lg text-slate-600 leading-relaxed">Imagine exchanging vows with a backdrop of turquoise waters and lush green hills. Our property is ideal for intimate, bespoke weddings and commitment ceremonies. We offer a stunning natural canvas for your special day, from the ceremony itself to a sophisticated reception on our private patio.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                        <div class="md:order-2">
+                            <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=2120&auto=format&fit=crop" alt="Group participating in a wellness retreat" class="rounded-lg shadow-xl w-full h-auto object-cover">
+                        </div>
+                        <div class="md:order-1">
+                            <h3 class="text-4xl font-display text-slate-800">Corporate & Wellness Retreats</h3>
+                            <p class="mt-4 text-lg text-slate-600 leading-relaxed">Escape the boardroom and inspire your team in a tranquil, rejuvenating environment. Our space is perfectly suited for corporate off-sites, team-building events, and yoga or wellness retreats. Combine productive sessions with the natural beauty and mindful activities our location has to offer.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                        <img src="https://images.unsplash.com/photo-1571566882372-97b699a0a4a6?q=80&w=2070&auto=format&fit=crop" alt="Family gathering at an outdoor dinner" class="rounded-lg shadow-xl w-full h-auto object-cover">
+                        <div>
+                            <h3 class="text-4xl font-display text-slate-800">Private Family Gatherings</h3>
+                            <p class="mt-4 text-lg text-slate-600 leading-relaxed">Celebrate life's milestones in a setting that's as special as the occasion. From landmark birthdays and anniversaries to family reunions, our venue provides an exclusive and beautiful space for you and your guests to create lasting memories together in your own private corner of paradise.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-20 text-center">
+                    <p class="text-xl text-slate-700 font-display">Ready to plan your event?</p>
+                    <button onclick="showView('contact-view')" class="mt-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-10 rounded-lg transition text-lg shadow-md hover:shadow-xl">
+                        Inquire Now
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- F. FOOD STAND VIEW (STATIC MENU) -->
+        <section id="food-stand-view" class="page-view hidden content-section fade-in-up">
+             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h2 class="text-5xl font-display section-title">The Virgin Snack Shack: Wellness & Heritage Restaurant</h2>
+                    <p class="mt-4 text-lg text-slate-600 max-w-3xl mx-auto">Inspired by the land, the sea, and the history of St. John, USVI.</p>
+                    <div class="mt-8">
+                        <button onclick="showView('menu-view')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-lg transition no-underline shadow-md hover:shadow-xl">Place an Order</button>
+                    </div>
+                </div>
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+                    <!-- Column 1 -->
+                    <div class="prose prose-lg text-slate-600 leading-relaxed space-y-8">
+                        <div>
+                            <h3 class="text-3xl font-display text-slate-800">Cold Plates & Desserts</h3>
+                            <div class="mt-4 space-y-6">
+                                <div><h4 class="text-xl font-display text-slate-800 flex justify-between">Fresh Catch Ceviche Verde <strong>$24</strong></h4><p class="mt-1">Cubes of local Mahi-Mahi or Snapper marinated in fresh lime, cilantro, ginger, and a light avocado purée. Served with plantain chips (baked, not fried).</p><p class="text-sm mt-2 text-emerald-800"><em><strong>Heritage & Wellness:</strong> Lean, locally-sourced fish. High in Vitamin C and healthy fats (avocado).</em></p></div>
+                                <div><h4 class="text-xl font-display text-slate-800 flex justify-between">Bacalao (Saltfish) & Green Plantain Salad <strong>$19</strong></h4><p class="mt-1">Traditional flaked salt cod, tossed with ripe tomato, red onion, bell pepper, and chopped scallions in a light olive oil vinaigrette. Served chilled with thin slices of boiled green plantain.</p><p class="text-sm mt-2 text-emerald-800"><em><strong>Heritage & Wellness:</strong> A healthier, cold version of Buljol. Plantains provide complex carbohydrates and fiber.</em></p></div>
+                                <div><h4 class="text-xl font-display text-slate-800 flex justify-between">Crucian Chayote Slaw <strong>$16</strong></h4><p class="mt-1">Shredded raw chayote squash (local gourd), shredded carrots, red cabbage, and chopped cilantro, dressed with a bright passionfruit-lime vinaigrette.</p><p class="text-sm mt-2 text-emerald-800"><em><strong>Heritage & Wellness:</strong> High in fiber and low in calories, using local fruit for a tart dressing base.</em></p></div>
+                                <div><h4 class="text-xl font-display text-slate-800 flex justify-between">Gungo Pea & Mango Salad <strong>$18</strong></h4><p class="mt-1">Black-eyed peas (gungo peas), local mixed greens, sweet diced mango, and cucumber with a light coconut oil and ginger dressing. Topped with toasted pumpkin seeds.</p><p class="text-sm mt-2 text-emerald-800"><em><strong>Heritage & Wellness:</strong> A high-protein legume and a VI staple, making this a healthy and filling dish.</em></p></div>
+                                <div><h4 class="text-xl font-display text-slate-800 flex justify-between">Caribbean Black Bean & Corn Salad <strong>$17</strong></h4><p class="mt-1">A vibrant mix of black beans, sweet corn, diced red onion, and bell peppers, tossed in a cilantro-lime dressing. Served chilled.</p><p class="text-sm mt-2 text-emerald-800"><em><strong>Heritage & Wellness:</strong> A vegan, high-fiber, and protein-rich option using pantry staples. Incredibly refreshing and satisfying.</em></p></div>
+                                <div><h4 class="text-xl font-display text-slate-800 flex justify-between">Tamarind & Mint Fruit Bowl <strong>$12</strong></h4><p class="mt-1">A chilled bowl of local fruit (pineapple, papaya, passionfruit) tossed in a tart, refreshing sauce made from tamarind pulp, local honey, and fresh mint.</p><p class="text-sm mt-2 text-emerald-800"><em><strong>Heritage & Wellness:</strong> Uses native tamarind, known for digestive benefits. A naturally sweet, refreshing palate cleanser.</em></p></div>
+                                <div class="pt-6 border-t"><h4 class="text-xl font-display text-slate-800 flex justify-between">Red Grout Parfait (G) <strong>$10</strong></h4><p class="mt-1">A cold, smooth custard made from cornstarch and local fruit pulp (guava or passionfruit), layered with granola for texture.</p><p class="text-sm mt-2 text-emerald-800"><em><strong>Heritage & Wellness:</strong> Classic island dessert made light. Served chilled for refreshment. Contains gluten from the granola.</em></p></div>
+                                <div><h4 class="text-xl font-display text-slate-800 flex justify-between">Spiced Coconut Milk Rice Pudding <strong>$11</strong></h4><p class="mt-1">Creamy brown rice cooked in light coconut milk and sweetened with local honey, spiced with cinnamon and nutmeg. Served warm or cold.</p><p class="text-sm mt-2 text-emerald-800"><em><strong>Heritage & Wellness:</strong> High fiber and comforting without heavy cream or refined sugar.</em></p></div>
+                                <div><h4 class="text-xl font-display text-slate-800 flex justify-between">Baked Sweet Potato Bites <strong>$10</strong></h4><p class="mt-1">Small, dense cakes made from mashed sweet potato, coconut flour, and local spices (no deep-frying). Served with a light passionfruit drizzle.</p><p class="text-sm mt-2 text-emerald-800"><em><strong>Heritage & Wellness:</strong> Utilizes nutrient-dense sweet potato as the base for a naturally sweet treat.</em></p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Column 2 -->
+                    <div class="prose prose-lg text-slate-600 leading-relaxed space-y-8">
+                        <div>
+                            <h3 class="text-3xl font-display text-slate-800">Hot Plates</h3>
+                            <div class="mt-4 space-y-6">
+                                <div><h4 class="text-xl font-display text-slate-800 flex justify-between">Sirloin Paté (G) <strong>$17</strong></h4><p class="mt-1">A traditional Virgin Islands baked pastry filled with seasoned ground sirloin, onions, and local herbs. Served warm with a side of tamarind dipping sauce.</p><p class="text-sm mt-2 text-emerald-800"><em><strong>Heritage & Wellness:</strong> A beloved local comfort food, our version is baked, not fried, to reduce oil. The lean sirloin provides a rich source of protein and iron. Contains gluten from the pastry.</em></p></div>
+                                <div><h4 class="text-xl font-display text-slate-800 flex justify-between">Fish & Steamed Fungi Bowl <strong>$28</strong></h4><p class="mt-1">Lightly stewed Pot Fish (Red Snapper) in a thin tomato-based sauce with peppers. Served with a tender ball of cornmeal and okra (Fungi) steamed to reduce fat content.</p><p class="text-sm mt-2 text-emerald-800"><em><strong>Heritage & Wellness:</strong> The national dish, made healthier by steaming the fungi. Uses local fish.</em></p></div>
+                                <div><h4 class="text-xl font-display text-slate-800 flex justify-between">Hearty Red Pea Soup (G) <strong>$18</strong></h4><p class="mt-1">A classic, substantial soup of red kidney beans (peas), pumpkin, carrots, and local herbs (thyme, culantro), simmered into a creamy broth. Served with small, whole wheat dumplings.</p><p class="text-sm mt-2 text-emerald-800"><em><strong>Heritage & Wellness:</strong> High in fiber and plant-based protein, acting as a complete meal. Contains gluten from the whole wheat dumplings.</em></p></div>
+                                <div><h4 class="text-xl font-display text-slate-800 flex justify-between">Curried Chickpea & Sweet Potato Roti (G) <strong>$22</strong></h4><p class="mt-1">Soft, whole-wheat roti flatbread filled with a rich, fragrant curry of chickpeas and slow-cooked sweet potatoes. Served with a side of homemade lime pickle.</p><p class="text-sm mt-2 text-emerald-800"><em><strong>Heritage & Wellness:</strong> A high-fiber and satisfying vegan option. Contains gluten from the whole-wheat roti.</em></p></div>
+                                <div><h4 class="text-xl font-display text-slate-800 flex justify-between">Pan-Fried Johnny Cakes with Saltfish (G) <strong>$16</strong></h4><p class="mt-1">Two fluffy, golden-fried Johnny Cakes served with a savory sauté of flaked salt cod, onions, and sweet peppers. A true taste of the islands.</p><p class="text-sm mt-2 text-emerald-800"><em><strong>Heritage & Wellness:</strong> A beloved local comfort food. Pan-frying reduces oil compared to deep-frying, and saltfish provides a protein punch. Contains gluten from the flour in the Johnny Cakes.</em></p></div>
+                                <div><h4 class="text-xl font-display text-slate-800 flex justify-between">Jerk Chicken Skewers with Rice & Peas <strong>$23</strong></h4><p class="mt-1">Two grilled skewers of tender chicken marinated in our house-made spicy jerk seasoning. Served over a bed of traditional Caribbean rice and gungo peas.</p><p class="text-sm mt-2 text-emerald-800"><em><strong>Heritage & Wellness:</strong> Classic island flavor in a portion-controlled format. Rice and peas offer a complete protein and sustained energy.</em></p></div>
+                                <div><h4 class="text-xl font-display text-slate-800 flex justify-between">Island Slow-Stewed Beef <strong>$29</strong></h4><p class="mt-1">Tender, slow-braised lean chuck steak simmered in a light, savory island broth with pumpkin, carrots, and sweet potato (a nod to traditional 'Goat Water').</p><p class="text-sm mt-2 text-emerald-800"><em><strong>Heritage & Wellness:</strong> Uses classic beef cuts, slow-stewed for tenderness without added fat.</em></p></div>
+                                <div><h4 class="text-xl font-display text-slate-800 flex justify-between">Mojo-Roasted Pork Shoulder & Provisions <strong>$26</strong></h4><p class="mt-1">Succulent, slow-roasted pork shoulder marinated in a classic Caribbean citrus-garlic mojo. Served with a nutritious mash of boiled yam and cassava.</p><p class="text-sm mt-2 text-emerald-800"><em><strong>Heritage & Wellness:</strong> A flavorful cut, served with complex carbs.</em></p></div>
+                                <div><h4 class="text-xl font-display text-slate-800 flex justify-between">House Sausage & Gungo Peas <strong>$24</strong></h4><p class="mt-1">Locally-made lean sausage (pork or turkey alternative) sliced and simmered with traditional Gungo Peas (pigeon peas) in a light tomato-herb broth. Served with brown rice.</p><p class="text-sm mt-2 text-emerald-800"><em><strong>Heritage & Wellness:</strong> A balanced, filling, and high-protein meal using local staples.</em></p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-16 prose prose-lg max-w-none mx-auto text-slate-600 leading-relaxed">
+                    <h3 class="text-3xl font-display text-slate-800 text-center">Fresh Beverages</h3>
+                    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+                        <div><h4 class="text-xl font-display text-slate-800 flex justify-between">"Painkiller" Wellness Shot <strong>$7</strong></h4><p class="mt-1">A healthy take on the VI's famous cocktail. Pineapple, orange, and coconut water with a potent dose of anti-inflammatory turmeric.</p></div>
+                        <div><h4 class="text-xl font-display text-slate-800 flex justify-between">Sea Moss & Sorrel Boost <strong>$8</strong></h4><p class="mt-1">A nutrient-dense blend of local sea moss gel, brewed sorrel (hibiscus), and a hint of ginger.</p></div>
+                        <div><h4 class="text-xl font-display text-slate-800 flex justify-between">Turmeric & Limeade Spark <strong>$7</strong></h4><p class="mt-1">A refreshing, bubbly drink of fresh-pressed turmeric juice, sparkling water, lime, and a touch of local honey.</p></div>
+                        <div><h4 class="text-xl font-display text-slate-800 flex justify-between">Caribbean Ginger Blast Elixir <strong>$6</strong></h4><p class="mt-1">A potent shot of fresh-pressed ginger root juice, local turmeric, lime, and a dash of cayenne. (Served chilled in a 2oz glass).</p></div>
+                        <div><h4 class="text-xl font-display text-slate-800 flex justify-between">Bush Tea Refresher <strong>$6</strong></h4><p class="mt-1">Hot or iced infusion of lemongrass, ginger, and lime leaves, traditionally used for digestion and immunity.</p></div>
+                        <div><h4 class="text-xl font-display text-slate-800 flex justify-between">Soursop or Sorrel Juice <strong>$8</strong></h4><p class="mt-1">Freshly pressed local fruit/flower juices, naturally sweetened with local honey or agave.</p></div>
+                        <div><h4 class="text-xl font-display text-slate-800 flex justify-between">Mauby Brew (Iced) <strong>$7</strong></h4><p class="mt-1">A classic Caribbean beverage made from boiled Mauby bark and spices, resulting in a slightly bitter, refreshing, and deeply traditional tea.</p></div>
+                        <div><h4 class="text-xl font-display text-slate-800 flex justify-between">Guava & Ginger Cooler <strong>$8</strong></h4><p class="mt-1">Freshly pressed guava pulp blended with a kick of ginger and lime. Highly refreshing and packed with Vitamin C.</p></div>
+                        <div><h4 class="text-xl font-display text-slate-800 flex justify-between">Moringa Green Power Smoothie <strong>$13</strong></h4><p class="mt-1">Local moringa leaves (island superfood) blended with coconut water, frozen banana, and a touch of fresh ginger and lime.</p></div>
+                        <div><h4 class="text-xl font-display text-slate-800 flex justify-between">Island Sunrise Smoothie <strong>$12</strong></h4><p class="mt-1">A creamy blend of papaya, mango, banana, and natural yogurt (or coconut milk) with a sprinkle of local nutmeg.</p></div>
+                        <div><h4 class="text-xl font-display text-slate-800 flex justify-between">Tamarind Cooler <strong>$7</strong></h4><p class="mt-1">A simple, non-carbonated drink made from tamarind pulp, water, and light sweetener, poured over ice.</p></div>
+                    </div>
+                </div>
+
+                <!-- Superfood Add-ins Section -->
+                <div class="mt-16 bg-emerald-50 p-8 rounded-lg">
+                    <h3 class="text-3xl font-display text-slate-800 text-center">Customize Your Drink: Superfood Add-ins</h3>
+                    <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                        <div>
+                            <h4 class="text-xl font-display text-emerald-800">Superfoods & Seeds <span class="font-sans text-base text-slate-600">(+$2.00)</span></h4>
+                            <p class="text-slate-600 mt-2">Spirulina, Maca Root, Goji Berries, Chia Seeds, Hemp Seeds</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-display text-emerald-800">Antioxidants & Energy <span class="font-sans text-base text-slate-600">(+$2.00)</span></h4>
+                            <p class="text-slate-600 mt-2">Cacao Powder, Matcha Powder</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-display text-emerald-800">Protein Powders <span class="font-sans text-base text-slate-600">(+$3.00)</span></h4>
+                            <p class="text-slate-600 mt-2">Whey Protein, Plant-Based (Pea/Hemp)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-8 italic text-slate-500">
+                    <p>(G) = Contains Gluten</p>
+                </div>
+                 <!-- CULTURAL INFORMATION SECTION -->
+                <div class="mt-20 pt-16 border-t max-w-5xl mx-auto">
+                    <div class="text-center mb-12">
+                        <h3 class="text-4xl font-display text-slate-800">A Taste of History: The Roots of St. John's Cuisine</h3>
+                        <p class="mt-4 text-lg text-slate-600 leading-relaxed">The food of the U.S. Virgin Islands tells a story of resilience, adaptation, and cultural fusion. What we eat today is a vibrant tapestry woven from African, European (Danish), and native Taino influences, shaped by centuries of history on these shores.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-5 gap-12 items-center">
+                        <div class="md:col-span-3 prose prose-lg text-slate-600 leading-relaxed">
+                            <p>Staples like <strong>Fungi</strong>, our national dish, have deep roots in West African food traditions. It's a simple, hearty cornmeal polenta that was a foundational source of energy for enslaved populations. Paired with lightly stewed <strong>Pot Fish</strong> or savory <strong>Bacalao (Saltfish)</strong>, it represents the ingenuity of making humble ingredients into something truly soulful.</p>
+                            <p>Saltfish itself is a legacy of the colonial trade routes—a method of preserving cod that allowed it to travel vast distances. On our menu, you'll see it in both a traditional cold salad and served with <strong>Johnny Cakes</strong>, a versatile fried bread that is pure Caribbean comfort food.</p>
+                            <p>Our soil provides an abundance of what we call "provisions"—starchy, nutritious ground vegetables like sweet potato, yam, and cassava. These, along with legumes like <strong>Gungo Peas</strong> (pigeon peas), form the backbone of many dishes, from hearty soups to the essential side of rice and peas. They are a direct link to the agricultural heritage of the islands, providing filling and nutrient-dense sustenance.</p>
+                        </div>
+                        <div class="md:col-span-2">
+                             <img src="https://images.unsplash.com/photo-1595701358326-3023b37a30f4?q=80&w=1974&auto=format&fit=crop" alt="Vibrant Caribbean food market with fresh produce" class="rounded-lg shadow-xl w-full h-auto object-cover">
+                             <p class="text-center text-sm text-slate-500 mt-2 italic">Local produce like chayote, plantains, and tamarind are central to our cuisine.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- F-2. FULL MENU VIEW (INTERACTIVE ORDERING PAGE) -->
+        <section id="menu-view" class="page-view hidden content-section fade-in-up">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8"><button onclick="showView('food-stand-view')" class="font-semibold text-emerald-600 hover:text-emerald-800">&larr; Back to Menu Overview</button></div>
+                 <div class="text-center">
+                    <h2 class="text-5xl font-display section-title">Place Your Order</h2>
+                    <p class="mt-4 text-lg text-slate-600 max-w-3xl mx-auto">Select your items below and click the cart icon in the top right to finalize.</p>
+                    <div class="mt-8">
+                        <button onclick="toggleCart(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-lg transition no-underline shadow-md hover:shadow-xl">View Order & Checkout</button>
+                    </div>
+                </div>
+                <!-- Dynamic Menu Content Will Be Injected Here -->
+                <div id="menu-container" class="mt-16 space-y-12">
+                     <!-- Loading spinner or message -->
+                    <p class="text-center text-slate-500">Loading menu...</p>
+                </div>
+
+                <!-- Superfood Add-ins Section -->
+                <div class="mt-16 bg-emerald-50 p-8 rounded-lg">
+                    <h3 class="text-3xl font-display text-slate-800 text-center">Customize Your Drink: Superfood Add-ins</h3>
+                    <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                        <div>
+                            <h4 class="text-xl font-display text-emerald-800">Superfoods & Seeds <span class="font-sans text-base text-slate-600">(+$2.00)</span></h4>
+                            <p class="text-slate-600 mt-2">Spirulina, Maca Root, Goji Berries, Chia Seeds, Hemp Seeds</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-display text-emerald-800">Antioxidants & Energy <span class="font-sans text-base text-slate-600">(+$2.00)</span></h4>
+                            <p class="text-slate-600 mt-2">Cacao Powder, Matcha Powder</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-display text-emerald-800">Protein Powders <span class="font-sans text-base text-slate-600">(+$3.00)</span></h4>
+                            <p class="text-slate-600 mt-2">Whey Protein, Plant-Based (Pea/Hemp)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-8 italic text-slate-500">
+                    <p>(G) = Contains Gluten</p>
+                </div>
+                 <!-- CULTURAL INFORMATION SECTION -->
+                <div class="mt-20 pt-16 border-t max-w-5xl mx-auto">
+                    <div class="text-center mb-12">
+                        <h3 class="text-4xl font-display text-slate-800">A Taste of History: The Roots of St. John's Cuisine</h3>
+                        <p class="mt-4 text-lg text-slate-600 leading-relaxed">The food of the U.S. Virgin Islands tells a story of resilience, adaptation, and cultural fusion. What we eat today is a vibrant tapestry woven from African, European (Danish), and native Taino influences, shaped by centuries of history on these shores.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-5 gap-12 items-center">
+                        <div class="md:col-span-3 prose prose-lg text-slate-600 leading-relaxed">
+                            <p>Staples like <strong>Fungi</strong>, our national dish, have deep roots in West African food traditions. It's a simple, hearty cornmeal polenta that was a foundational source of energy for enslaved populations. Paired with lightly stewed <strong>Pot Fish</strong> or savory <strong>Bacalao (Saltfish)</strong>, it represents the ingenuity of making humble ingredients into something truly soulful.</p>
+                            <p>Saltfish itself is a legacy of the colonial trade routes—a method of preserving cod that allowed it to travel vast distances. On our menu, you'll see it in both a traditional cold salad and served with <strong>Johnny Cakes</strong>, a versatile fried bread that is pure Caribbean comfort food.</p>
+                            <p>Our soil provides an abundance of what we call "provisions"—starchy, nutritious ground vegetables like sweet potato, yam, and cassava. These, along with legumes like <strong>Gungo Peas</strong> (pigeon peas), form the backbone of many dishes, from hearty soups to the essential side of rice and peas. They are a direct link to the agricultural heritage of the islands, providing filling and nutrient-dense sustenance.</p>
+                        </div>
+                        <div class="md:col-span-2">
+                             <img src="https://images.unsplash.com/photo-1595701358326-3023b37a30f4?q=80&w=1974&auto=format&fit=crop" alt="Vibrant Caribbean food market with fresh produce" class="rounded-lg shadow-xl w-full h-auto object-cover">
+                             <p class="text-center text-sm text-slate-500 mt-2 italic">Local produce like chayote, plantains, and tamarind are central to our cuisine.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- G. SOCIAL CLUB VIEW -->
+        <section id="social-club-view" class="page-view hidden content-section fade-in-up">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h2 class="text-5xl font-display section-title">The Virgin Social Club</h2>
+                    <p class="mt-4 text-lg text-slate-600 max-w-3xl mx-auto">Your Exclusive Island Hub for Wellness, Pets, and Connection.</p>
+                </div>
+
+                <div class="mt-16 text-center max-w-4xl mx-auto">
+                     <p class="text-lg text-slate-600 leading-relaxed">Welcome to an exclusive members-only sanctuary designed to blend sophisticated social life with your passion for wellness and pets. Established under a unique 501(c)(7) non-profit structure, the club operates solely for the mutual pleasure of its members, allowing us to maintain an upscale, curated environment unlike anything else in the USVI.</p>
+                </div>
+
+                <!-- Benefits Grid -->
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Card 1: Social Lounge -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden flex flex-col">
+                        <img src="https://images.unsplash.com/photo-1543269664-76bc3997d9ea?q=80&w=2070&auto=format&fit=crop" alt="Elegant outdoor patio at night with social gathering" class="w-full h-64 object-cover">
+                        <div class="p-8 flex flex-col flex-grow">
+                            <h3 class="text-3xl font-display text-slate-800">A Sophisticated Social Lounge</h3>
+                            <p class="mt-4 text-slate-600 leading-relaxed flex-grow">The heart of the club is our newly renovated patio. Protected by a wind-resistant roof and surrounded by elegant lighting and lush landscaping, this space transforms from a yoga deck by day into a refined social lounge by evening, where members can connect and unwind.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Dog Park -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden flex flex-col">
+                        <img src="https://images.unsplash.com/photo-1522276498395-f4f68f7f8454?q=80&w=2070&auto=format&fit=crop" alt="Happy dogs playing in a beautiful, grassy fenced park" class="w-full h-64 object-cover">
+                        <div class="p-8 flex flex-col flex-grow">
+                            <h3 class="text-3xl font-display text-slate-800">Your Dog's Island Paradise</h3>
+                            <p class="mt-4 text-slate-600 leading-relaxed flex-grow">We believe pets are family. Membership provides exclusive entry to our private, fenced Dog Park, giving your companion a safe, dedicated space to run and play off-leash. It’s a clean, consistent, and joyful environment for our four-legged members.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Bartender School -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden flex flex-col">
+                        <img src="https://images.unsplash.com/photo-1551024709-8f237c20454a?q=80&w=2070&auto=format&fit=crop" alt="Bartender crafting a colorful tropical cocktail" class="w-full h-64 object-cover">
+                        <div class="p-8 flex flex-col flex-grow">
+                            <h3 class="text-3xl font-display text-slate-800">Island Mixology School</h3>
+                            <p class="mt-4 text-slate-600 leading-relaxed flex-grow">Unleash your inner bartender! As a member, you gain access to our exclusive Island Mixology School at a reduced rate. Learn to craft classic Caribbean cocktails—from the perfect Painkiller to a refreshing Mojito—using local rums, fresh juices, and traditional techniques.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Membership Info -->
+                <div class="mt-20 max-w-4xl mx-auto bg-slate-50 p-8 rounded-lg border border-slate-200">
+                    <h3 class="text-4xl font-display text-slate-800 text-center">How Membership Works</h3>
+                    <p class="mt-4 text-center text-slate-600">Access is strictly controlled to ensure a premium experience for everyone.</p>
+                    <ul class="mt-6 space-y-4 text-lg">
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-emerald-500 mr-3 mt-1 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <div><strong>For Glamping Guests:</strong> A temporary Social Club membership is automatically included for the duration of your stay.</div>
+                        </li>
+                         <li class="flex items-start">
+                            <svg class="w-6 h-6 text-emerald-500 mr-3 mt-1 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <div><strong>For Locals & Island Visitors:</strong> Daily, Weekly, or Monthly Memberships can be purchased to access this exclusive space.</div>
+                        </li>
+                         <li class="flex items-start">
+                            <svg class="w-6 h-6 text-emerald-500 mr-3 mt-1 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <div><strong>B2B Partnerships:</strong> Guests of our partner rental companies also enjoy temporary membership as an exclusive, value-added service.</div>
+                        </li>
+                    </ul>
+                    <div class="mt-8 text-center">
+                        <button onclick="showView('contact-view')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-lg transition text-lg shadow-md hover:shadow-xl">
+                            Inquire About Membership
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- H. ABOUT US VIEW -->
+        <section id="about-view" class="page-view hidden content-section fade-in-up">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-slate-600 leading-relaxed">
+                <div class="text-center">
+                    <h2 class="text-5xl font-display section-title">Our Story: The Alchemy of Escape</h2>
+                </div>
+                <div class="mt-10 prose prose-lg max-w-none">
+                    <h3 class="text-3xl font-display text-slate-800">The Conflict: Searching for True Sanctuary</h3>
+                    <p>Our story began, as many good ideas do, with a frustration. On the breathtaking shores of the U.S. Virgin Islands, we realized something was missing. You could find stunning natural beauty, certainly, but finding a single destination that seamlessly wove together true upscale comfort, holistic wellness, and sophisticated social connection was impossible.</p>
+                    <p>Travelers were forced to choose: the rustic charm of traditional camping, the sterile isolation of a resort, or a frantic search for healthy food and a safe place for their pets. Where was the place where you could sip a fresh-pressed juice in the morning, flow through a sunset yoga session, and then enjoy a perfectly crafted cocktail with your dog at your feet? We knew the answer lay not in building a single business, but in creating a complete, integrated destination.</p>
+                    
+                    <img src="https://images.unsplash.com/photo-1517431863670-658b166042a1?q=80&w=1974&auto=format&fit=crop" class="rounded-lg shadow-xl w-full h-auto object-cover my-12" alt="A quiet, beautiful bay in St. John with a single sailboat">
+
+                    <h3 class="text-3xl font-display text-slate-800 mt-10">The Journey: A Vision Takes Root</h3>
+                    <p>Our vision started with two anchors: acquiring a beloved roadside smoothie and sandwich stand (the heart of local, healthy energy) and securing the lease for the adjacent, permitted campground parcel—a raw canvas of potential.</p>
+                    <p>The challenge was in the details:</p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Creating True Comfort:</strong> We decided against simple tents and opted for upscale glamping. This meant building every site on a platform, designing a beautifully finished communal bathhouse, and investing in significant, thoughtful landscaping and aesthetic lighting to create pockets of tranquility after dark.</li>
+                        <li><strong>Solving the Social Puzzle:</strong> We didn't just want a patio; we wanted a sophisticated hub. The solution was The Virgin Social Club. This members-only model allowed us to secure the necessary licensing while fostering a genuine community around the patio deck, now sheltered by a wind-resistant roof.</li>
+                    </ul>
+
+                    <h3 class="text-3xl font-display text-slate-800 mt-10">The Promise: Community, Comfort, and Connection</h3>
+                    <p>Today, Virgin Adventures is the culmination of that journey—a convergence of three distinct energies, operating under one mission: to enhance island life. It is a commitment to the USVI, built on the belief that a truly good life is a balanced life—one that integrates wellness, sophisticated comfort, and the simple, profound joy of watching your dog run free. Welcome to Virgin Adventures. Your mindful escape starts here.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- I. CONTACT US VIEW -->
+        <section id="contact-view" class="page-view hidden content-section fade-in-up">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h2 class="text-5xl font-display section-title">Get In Touch</h2>
+                    <p class="mt-4 text-lg text-slate-600 max-w-3xl mx-auto">We're here to help you plan your perfect island escape.</p>
+                </div>
+                <div class="mt-12 max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 bg-white p-8 rounded-lg shadow-xl border border-slate-100">
+                    <div>
+                        <h3 class="text-3xl font-display text-slate-800 mb-4">Send Us a Message</h3>
+                        <form id="contact-form" class="space-y-4">
+                            <div><input type="text" id="contact_name" class="input-field block w-full rounded-md p-3" placeholder="Your Name" required></div>
+                            <div><input type="email" id="contact_email" class="input-field block w-full rounded-md p-3" placeholder="Your Email" required></div>
+                            <div><textarea id="contact_message" rows="5" class="textarea-field block w-full rounded-md p-3" placeholder="Your message..." required></textarea></div>
+                            <div><button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-lg transition">Submit</button></div>
+                        </form>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-lg">
+                        <h3 class="text-3xl font-display text-slate-800 mb-6">Contact Information</h3>
+                        <div class="space-y-4 text-slate-600">
+                            <div class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3 text-emerald-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" /></svg>Matthew Howell</div>
+                            <div class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3 text-emerald-500" viewBox="0 0 20 20" fill="currentColor"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" /><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" /></svg><a href="mailto:matthewhowel@gmail.com" class="hover:underline">matthewhowel@gmail.com</a></div>
+                            <div class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3 text-emerald-500" viewBox="0 0 20 20" fill="currentColor"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg><a href="tel:512-585-407" class="hover:underline">512-585-407</a></div>
+                            <div class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3 text-emerald-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" /></svg>Maho Bay, St. John, USVI</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- K. BOOKING VIEW -->
+        <section id="booking-view" class="page-view hidden content-section fade-in-up">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h2 class="text-5xl font-display section-title">Book Your Stay</h2>
+                    <p class="mt-4 text-lg text-slate-600">Select your check-in and check-out dates on the calendar below.</p>
+                </div>
+                <div class="mt-10 bg-white rounded-lg shadow-xl p-8 border border-slate-100">
+                    <form id="booking-form" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Calendar Section -->
+                        <div class="md:col-span-2">
+                             <div class="flex items-center justify-between mb-4">
+                                <button type="button" id="prev-month-btn" class="p-2 rounded-full hover:bg-slate-100">
+                                    <svg class="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                                </button>
+                                <h3 id="calendar-month-year" class="text-2xl font-display text-slate-800"></h3>
+                                <button type="button" id="next-month-btn" class="p-2 rounded-full hover:bg-slate-100">
+                                    <svg class="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                </button>
+                            </div>
+                            <div id="calendar-grid" class="grid grid-cols-7 gap-1">
+                                <!-- Calendar will be rendered here -->
+                            </div>
+                            <div class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                                <div class="flex items-center"><span class="w-4 h-4 rounded-full bg-red-100 mr-2"></span> High Season ($250/n)</div>
+                                <div class="flex items-center"><span class="w-4 h-4 rounded-full bg-yellow-100 mr-2"></span> Mid Season ($225/n)</div>
+                                <div class="flex items-center"><span class="w-4 h-4 rounded-full bg-green-100 mr-2"></span> Low Season ($200/n)</div>
+                                <div class="flex items-center"><span class="w-4 h-4 rounded-full bg-slate-200 mr-2"></span> Unavailable</div>
+                            </div>
+                        </div>
+
+                        <!-- Booking Details Section -->
+                        <div class="md:col-span-1">
+                            <h3 class="text-3xl font-display text-slate-800 mb-6 border-b pb-4 text-center">Your Retreat</h3>
+                            <input type="hidden" id="check_in_hidden">
+                            <input type="hidden" id="check_out_hidden">
+                            <div>
+                                <label for="num_tents_form" class="block text-sm font-semibold text-gray-700 mb-1">Number of Tents</label>
+                                <select id="num_tents_form" class="select-field block w-full rounded-md p-2">
+                                    <option value="1">1 Tent</option><option value="2">2 Tents</option><option value="3">3 Tents</option>
+                                    <option value="4">4 Tents</option><option value="5">5 Tents</option><option value="6">6 Tents (Max)</option>
+                                </select>
+                            </div>
+                            <div id="price-breakdown" class="mt-6 p-4 bg-slate-50 rounded-lg border text-sm">
+                                <div class="flex justify-between items-center py-1"><span class="text-gray-600">Nights:</span><span id="nights_display_form" class="font-bold text-gray-800">0</span></div>
+                                <div class="flex justify-between items-center py-1"><span class="text-gray-600">Base Rate (Seasonal):</span><span id="base_price_display_form" class="font-bold text-gray-800">$0.00</span></div>
+                                <div class="flex justify-between items-center py-1"><span class="text-gray-600">Cleaning Fee:</span><span id="cleaning_fee_display_form" class="font-bold text-gray-800">$0.00</span></div>
+                                <div class="flex justify-between items-center py-1"><span class="text-gray-600">Tax (12.5%):</span><span id="tax_display_form" class="font-bold text-gray-800">$0.00</span></div>
+                                <div class="flex justify-between items-center pt-2 mt-2 border-t text-base"><span class="font-bold text-gray-900">Total:</span><span id="total_price_display_form" class="font-bold text-emerald-600">$0.00</span></div>
+                            </div>
+                            <div id="booking-error" class="hidden mt-4 p-3 text-center bg-red-100 text-red-700 rounded-lg"></div>
+                            <button type="submit" class="w-full mt-6 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-lg transition">Secure Reservation</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+        
+        <!-- L. ORDER VIEW (This section is now replaced by the cart modal system) -->
+        <section id="order-view" class="page-view hidden"></section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-white">
+        <div class="max-w-screen-xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-sm font-semibold tracking-wider uppercase">Navigate</h3>
+                    <ul class="mt-4 space-y-3">
+                        <li><a href="#" onclick="showView('home-view')" class="text-slate-300 hover:text-white transition">Home</a></li>
+                        <li><a href="#" onclick="showView('glamping-view')" class="text-slate-300 hover:text-white transition">Sanctuaries</a></li>
+                        <li><a href="#" onclick="showView('tours-view')" class="text-slate-300 hover:text-white transition">Tours</a></li>
+                        <li><a href="#" onclick="showView('yoga-view')" class="text-slate-300 hover:text-white transition">Yoga</a></li>
+                        <li><a href="#" onclick="showView('events-view')" class="text-slate-300 hover:text-white transition">Private Events</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold tracking-wider uppercase">About</h3>
+                    <ul class="mt-4 space-y-3">
+                        <li><a href="#" onclick="showView('food-stand-view')" class="text-slate-300 hover:text-white transition">The Virgin Snack Shack</a></li>
+                        <li><a href="#" onclick="showView('social-club-view')" class="text-slate-300 hover:text-white transition">The Virgin Social Club</a></li>
+                        <li><a href="#" onclick="showView('about-view')" class="text-slate-300 hover:text-white transition">Our Story</a></li>
+                        <li><a href="#" onclick="showView('contact-view')" class="text-slate-300 hover:text-white transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-span-2 md:col-span-2">
+                    <h3 class="text-2xl font-display">Virgin Adventures</h3>
+                    <p class="mt-4 text-slate-300">Maho Bay, St. John, USVI</p>
+                    <p class="text-slate-300">Matthew Howell | <a href="tel:512-585-407" class="hover:text-white">512-585-407</a></p>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-slate-700 pt-8 text-center text-sm text-slate-400">
+                <p>&copy; 2025 Virgin Adventures. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center p-4 z-50" onclick="toggleCart(false)">
+        <div id="cart-modal-content" class="bg-white rounded-lg p-6 max-w-2xl w-full shadow-xl transform scale-95 opacity-0" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center border-b pb-4 mb-4">
+                <h3 class="text-3xl font-display text-slate-800">Your Order</h3>
+                <button onclick="toggleCart(false)" class="text-slate-500 hover:text-slate-800 text-3xl leading-none">&times;</button>
+            </div>
+            <div id="cart-items-container" class="space-y-4 max-h-96 overflow-y-auto pr-2">
+                <!-- Cart items will be injected here -->
+            </div>
+            <div id="cart-empty-message" class="text-center py-12 text-slate-500 hidden">
+                <p>Your cart is empty.</p>
+            </div>
+            <div id="cart-footer" class="hidden">
+                 <div class="border-t pt-4 mt-4 flex justify-end">
+                     <div class="text-right">
+                         <p class="text-slate-600">Subtotal: <span id="cart-subtotal" class="font-semibold text-slate-800">$0.00</span></p>
+                         <p class="text-2xl font-bold text-slate-900">Total: <span id="cart-total" class="font-bold text-emerald-600">$0.00</span></p>
+                    </div>
+                </div>
+                <div class="mt-6 border-t pt-6">
+                    <h4 class="text-2xl font-display text-slate-800 mb-4">Your Details</h4>
+                    <form id="order-form" class="space-y-4">
+                        <div><input type="text" id="order_name" class="input-field block w-full rounded-md p-3" placeholder="Your Name" required></div>
+                        <div><input type="text" id="order_contact" class="input-field block w-full rounded-md p-3" placeholder="Phone # or Tent #" required></div>
+                        <div><button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-lg transition text-lg">Submit Order</button></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Confirmation Modal -->
+    <div id="confirmation-modal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center p-4 z-[60]">
+        <div id="modal-content" class="bg-white rounded-lg p-8 max-w-sm w-full text-center shadow-xl transform scale-95 opacity-0 transition-all">
+            <h3 id="modal-title" class="text-2xl font-display mb-2 text-slate-800"></h3>
+            <p id="modal-message" class="text-slate-600 mb-6"></p>
+            <button onclick="hideConfirmation()" class="bg-emerald-600 text-white font-bold py-2 px-6 rounded-lg">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // =================================================================================
+        // --- CONFIG & STATE ---
+        // =================================================================================
+
+        /** The base URL for the backend API. */
+        const API_BASE_URL = 'http://localhost:3001/api';
+        
+        /** Pricing configuration for glamping tents. */
+        const TENT_RATES = {
+            HIGH: { weekday: 250, weekend: 250 },
+            MID: { weekday: 225, weekend: 225 },
+            LOW: { weekday: 200, weekend: 200 }
+        };
+        const CLEANING_FEE_PER_TENT = 50;
+        const ROOM_TAX_RATE = 0.125;
+        
+        /** Date ranges for different seasons. */
+        const seasons = {
+            OFF_SEASON: { start: '08-01', end: '10-31'},
+            HIGH_SEASON: { start: '12-15', end: '04-15'},
+            MID_SEASON_SPRING: { start: '04-16', end: '07-31'},
+            MID_SEASON_FALL: { start: '11-01', end: '12-14'}
+        };
+
+        /** A simulated list of fully booked dates. In a real app, this would come from the backend. */
+        const fullyBookedDates = [
+            '2025-12-24', '2025-12-25', '2025-12-26', '2025-12-31', '2026-01-01', 
+            '2026-02-14', '2026-03-15'
+        ];
+
+        // --- Global State Variables ---
+        let cart = [];
+        
+        /** The complete food stand menu. In a real app, this would come from the backend. */
+        const menu = [
+            // Wellness Smoothies
+            { id: 's1', category: 'Wellness Smoothies', name: 'Maho Bay Sunrise', price: 12, description: 'A bright blend of local mango, papaya, passionfruit, and fresh coconut water.', heritageWellness: 'Packed with vitamins from local tropical fruits for natural energy and hydration.' },
+            { id: 's2', category: 'Wellness Smoothies', name: 'Green Turtle Detox', price: 13, description: 'Nutrient-rich kale and spinach blended with green apple, fresh ginger, and a squeeze of lime.', heritageWellness: 'A powerful detoxifier, rich in antioxidants and anti-inflammatory properties.' },
+            { id: 's3', category: 'Wellness Smoothies', name: 'Reef Bay Berry Boost', price: 13, description: 'A delicious mix of assorted berries, banana, chia seeds, and almond milk.', heritageWellness: 'High in fiber and omega-3s for sustained energy and brain health.' },
+            { id: 's4', category: 'Wellness Smoothies', name: 'Taino Strength', price: 14, description: 'Creamy soursop, banana, a dash of nutmeg, and a touch of local honey.', heritageWellness: 'Features soursop, a traditional fruit known for its high vitamin C content and immune-boosting properties.' },
+            { id: 's5', category: 'Wellness Smoothies', name: 'Moringa Green Power Smoothie', price: 13, description: 'Local moringa leaves (island superfood) blended with coconut water, frozen banana, and a touch of fresh ginger and lime.', heritageWellness: 'Harnesses the power of Moringa, a local "miracle tree" packed with vitamins, minerals, and protein for a complete nutritional boost.' },
+            { id: 's6', category: 'Wellness Smoothies', name: 'Island Sunrise Smoothie', price: 12, description: 'A creamy blend of papaya, mango, banana, and natural yogurt (or coconut milk) with a sprinkle of local nutmeg.', heritageWellness: 'A classic tropical combination that aids digestion (papaya) and provides a wealth of potassium and vitamins.' },
+            // Wellness Elixirs
+            { id: 'e1', category: 'Wellness Elixirs', name: 'Caribbean Ginger Blast Elixir', price: 6, description: 'A potent shot of fresh-pressed ginger root juice, local turmeric, lime, and a dash of cayenne. (Served chilled in a 2oz glass).', heritageWellness: 'A powerful anti-inflammatory and immune-boosting shot, using traditional healing spices like ginger and turmeric.' },
+            { id: 'e2', category: 'Wellness Elixirs', name: '"Painkiller" Wellness Shot', price: 7, description: 'A healthy take on the VI\'s famous cocktail. Pineapple, orange, and coconut water with a potent dose of anti-inflammatory turmeric.', heritageWellness: 'All the tropical flavor of a painkiller, reimagined as a potent, health-boosting elixir.' },
+            { id: 'e3', category: 'Wellness Elixirs', name: 'Sea Moss & Sorrel Boost', price: 8, description: 'A nutrient-dense blend of local sea moss gel, brewed sorrel (hibiscus), and a hint of ginger.', heritageWellness: 'Combines two Caribbean powerhouses: sea moss for minerals and thyroid support, and sorrel for antioxidants.' },
+            { id: 'e4', category: 'Wellness Elixirs', name: 'Turmeric & Limeade Spark', price: 7, description: 'A refreshing, bubbly drink of fresh-pressed turmeric juice, sparkling water, lime, and a touch of local honey.', heritageWellness: 'A cleansing and hydrating drink that uses the natural anti-inflammatory benefits of turmeric.' },
+            // Traditional Teas & Coolers
+            { id: 't4', category: 'Traditional Teas & Coolers', name: 'Bush Tea Refresher', price: 6, description: 'Hot or iced infusion of lemongrass, ginger, and lime leaves, traditionally used for digestion and immunity.', heritageWellness: 'A cornerstone of island herbal medicine, this "bush tea" is a traditional home remedy for overall wellness.' },
+            { id: 'o3', category: 'Traditional Teas & Coolers', name: 'Soursop or Sorrel Juice', price: 8, description: 'Freshly pressed local fruit/flower juices, naturally sweetened with local honey or agave.', heritageWellness: 'Features beloved local ingredients. Soursop is rich in vitamins, while Sorrel (hibiscus) is a festive drink packed with antioxidants.' },
+            { id: 't5', category: 'Traditional Teas & Coolers', name: 'Mauby Brew (Iced)', price: 7, description: 'A classic Caribbean beverage made from boiled Mauby bark and spices, resulting in a slightly bitter, refreshing, and deeply traditional tea.', heritageWellness: 'A true taste of Caribbean heritage, Mauby is a unique, acquired taste enjoyed for generations for its cooling properties.' },
+            { id: 't6', category: 'Traditional Teas & Coolers', name: 'Guava & Ginger Cooler', price: 8, description: 'Freshly pressed guava pulp blended with a kick of ginger and lime. Highly refreshing and packed with Vitamin C.', heritageWellness: 'Combines the tropical sweetness of guava with the anti-inflammatory power of ginger. A vibrant, vitamin-rich thirst quencher.' },
+            { id: 't7', category: 'Traditional Teas & Coolers', name: 'Tamarind Cooler', price: 7, description: 'A simple, non-carbonated drink made from tamarind pulp, water, and light sweetener, poured over ice.', heritageWellness: 'A refreshing drink made from the native tamarind fruit, traditionally used to cool down and aid digestion.' },
+            // Herbal Wellness Teas
+            { id: 't1', category: 'Herbal Wellness Teas', name: 'Lemongrass & Ginger Zest', price: 7, description: 'A hot, soothing infusion of fresh, locally-grown lemongrass and spicy ginger.', heritageWellness: 'A traditional island remedy used to aid digestion and calm the stomach.' },
+            { id: 't2', category: 'Herbal Wellness Teas', name: 'Iced Hibiscus (Sorrel) Cooler', price: 7, description: 'Chilled tea made from hibiscus flowers, lightly sweetened with honey and spiced with cinnamon.', heritageWellness: 'A classic Caribbean drink, rich in antioxidants and Vitamin C. Incredibly refreshing.' },
+            { id: 't3', category: 'Herbal Wellness Teas', name: 'Calm Bay Chamomile & Mint', price: 7, description: 'A relaxing blend of chamomile flowers with a sprig of fresh local mint.', heritageWellness: 'A gentle, caffeine-free infusion perfect for unwinding and reducing stress.' },
+            // Coffee & Other Drinks
+            { id: 'o1', category: 'Coffee & Other Drinks', name: 'VI Local Roast Coffee', price: 6, description: 'Freshly brewed coffee from beans roasted right here in the Virgin Islands.', heritageWellness: 'Supporting local artisans while providing a clean, simple energy boost.' },
+            { id: 'o2', category: 'Coffee & Other Drinks', name: 'Fresh Coconut Water', price: 8, description: 'Straight from the source. Served chilled in the coconut.', heritageWellness: 'The ultimate natural hydrator, packed with electrolytes to replenish you after a day in the sun.' },
+            // Cold Plates
+            { id: 'c1', category: 'Cold Plates', name: 'Fresh Catch Ceviche Verde', price: 24, description: 'Cubes of local Mahi-Mahi or Snapper marinated in fresh lime, cilantro, ginger, and a light avocado purée. Served with plantain chips (baked, not fried).', heritageWellness: 'Lean, locally-sourced fish. High in Vitamin C and healthy fats (avocado).' },
+            { id: 'c2', category: 'Cold Plates', name: 'Bacalao (Saltfish) & Green Plantain Salad', price: 19, description: 'Traditional flaked salt cod, tossed with ripe tomato, red onion, bell pepper, and chopped scallions in a light olive oil vinaigrette. Served chilled with thin slices of boiled green plantain.', heritageWellness: 'A healthier, cold version of Buljol. Plantains provide complex carbohydrates and fiber.' },
+            { id: 'c3', category: 'Cold Plates', name: 'Crucian Chayote Slaw', price: 16, description: 'Shredded raw chayote squash (local gourd), shredded carrots, red cabbage, and chopped cilantro, dressed with a bright passionfruit-lime vinaigrette.', heritageWellness: 'High in fiber and low in calories, using local fruit for a tart dressing base.' },
+            { id: 'c4', category: 'Cold Plates', name: 'Gungo Pea & Mango Salad', price: 18, description: 'Black-eyed peas (gungo peas), local mixed greens, sweet diced mango, and cucumber with a light coconut oil and ginger dressing. Topped with toasted pumpkin seeds.', heritageWellness: 'A high-protein legume and a VI staple, making this a healthy and filling dish.' },
+            { id: 'c5', category: 'Cold Plates', name: 'Caribbean Black Bean & Corn Salad', price: 17, description: 'A vibrant mix of black beans, sweet corn, diced red onion, and bell peppers, tossed in a cilantro-lime dressing. Served chilled.', heritageWellness: 'A vegan, high-fiber, and protein-rich option using pantry staples. Incredibly refreshing and satisfying.' },
+            { id: 'c6', category: 'Cold Plates', name: 'Tamarind & Mint Fruit Bowl', price: 12, description: 'A chilled bowl of local fruit (pineapple, papaya, passionfruit) tossed in a tart, refreshing sauce made from tamarind pulp, local honey, and fresh mint.', heritageWellness: 'Uses native tamarind, known for digestive benefits. A naturally sweet, refreshing palate cleanser.' },
+            // Light Desserts
+            { id: 'd1', category: 'Light Desserts', name: 'Red Grout Parfait', gluten: true, price: 10, description: 'A cold, smooth custard made from cornstarch and local fruit pulp (guava or passionfruit), layered with granola for texture.', heritageWellness: 'Classic island dessert made light. Served chilled for refreshment. Contains gluten from the granola.' },
+            { id: 'd2', category: 'Light Desserts', name: 'Spiced Coconut Milk Rice Pudding', price: 11, description: 'Creamy brown rice cooked in light coconut milk and sweetened with local honey, spiced with cinnamon and nutmeg. Served warm or cold.', heritageWellness: 'High fiber and comforting without heavy cream or refined sugar.' },
+            { id: 'd3', category: 'Light Desserts', name: 'Baked Sweet Potato Bites', price: 10, description: 'Small, dense cakes made from mashed sweet potato, coconut flour, and local spices (no deep-frying). Served with a light passionfruit drizzle.', heritageWellness: 'Utilizes nutrient-dense sweet potato as the base for a naturally sweet treat.' },
+            // Hot Plates
+            { id: 'h9', category: 'Hot Plates', name: 'Sirloin Paté', gluten: true, price: 17, description: "A traditional Virgin Islands baked pastry filled with seasoned ground sirloin, onions, and local herbs. Served warm with a side of tamarind dipping sauce.", heritageWellness: "A beloved local comfort food, our version is baked, not fried, to reduce oil. The lean sirloin provides a rich source of protein and iron. Contains gluten from the pastry." },
+            { id: 'h1', category: 'Hot Plates', name: 'Fish & Steamed Fungi Bowl', price: 28, description: 'Lightly stewed Pot Fish (Red Snapper) in a thin tomato-based sauce with peppers. Served with a tender ball of cornmeal and okra (Fungi) steamed to reduce fat content.', heritageWellness: 'The national dish, made healthier by steaming the fungi. Uses local fish.' },
+            { id: 'h2', category: 'Hot Plates', name: 'Hearty Red Pea Soup', gluten: true, price: 18, description: 'A classic, substantial soup of red kidney beans (peas), pumpkin, carrots, and local herbs (thyme, culantro), simmered into a creamy broth. Served with small, whole wheat dumplings.', heritageWellness: 'High in fiber and plant-based protein, acting as a complete meal. Contains gluten from the whole wheat dumplings.' },
+            { id: 'h3', category: 'Hot Plates', name: 'Curried Chickpea & Sweet Potato Roti', gluten: true, price: 22, description: 'Soft, whole-wheat roti flatbread filled with a rich, fragrant curry of chickpeas and slow-cooked sweet potatoes. Served with a side of homemade lime pickle.', heritageWellness: 'A high-fiber and satisfying vegan option. Contains gluten from the whole-wheat roti.' },
+            { id: 'h4', category: 'Hot Plates', name: 'Pan-Fried Johnny Cakes with Saltfish', gluten: true, price: 16, description: 'Two fluffy, golden-fried Johnny Cakes served with a savory sauté of flaked salt cod, onions, and sweet peppers. A true taste of the islands.', heritageWellness: 'A beloved local comfort food. Pan-frying reduces oil compared to deep-frying, and saltfish provides a protein punch. Contains gluten from the flour in the Johnny Cakes.' },
+            { id: 'h5', category: 'Hot Plates', name: 'Jerk Chicken Skewers with Rice & Peas', price: 23, description: 'Two grilled skewers of tender chicken marinated in our house-made spicy jerk seasoning. Served over a bed of traditional Caribbean rice and gungo peas.', heritageWellness: 'Classic island flavor in a portion-controlled format. Rice and peas offer a complete protein and sustained energy.' },
+            { id: 'h6', category: 'Hot Plates', name: 'Island Slow-Stewed Beef', price: 29, description: 'Tender, slow-braised lean chuck steak simmered in a light, savory island broth with pumpkin, carrots, and sweet potato (a nod to traditional \'Goat Water\').', heritageWellness: 'Uses classic beef cuts, slow-stewed for tenderness without added fat.' },
+            { id: 'h7', category: 'Hot Plates', name: 'Mojo-Roasted Pork Shoulder & Provisions', price: 26, description: 'Succulent, slow-roasted pork shoulder marinated in a classic Caribbean citrus-garlic mojo. Served with a nutritious mash of boiled yam and cassava.', heritageWellness: 'A flavorful cut, served with complex carbs.' },
+            { id: 'h8', category: 'Hot Plates', name: 'House Sausage & Gungo Peas', price: 24, description: 'Locally-made lean sausage (pork or turkey alternative) sliced and simmered with traditional Gungo Peas (pigeon peas) in a light tomato-herb broth. Served with brown rice.', heritageWellness: 'A balanced, filling, and high-protein meal using local staples.' }
+        ];
+
+        let today = new Date();
+        today.setHours(0,0,0,0); // Normalize to the start of the day
+        let currentMonth = today.getMonth();
+        let currentYear = today.getFullYear();
+        let checkInDate = null;
+        let checkOutDate = null;
+
+
+        // =================================================================================
+        // --- UI, NAVIGATION & ANIMATIONS ---
+        // =================================================================================
+        const navbar = document.getElementById('navbar');
+        const scrollElements = document.querySelectorAll(".fade-in-up");
+
+        /** Checks if an element is visible in the viewport. */
+        const elementInView = (el, dividend = 1) => {
+            const elementTop = el.getBoundingClientRect().top;
+            return elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend;
+        };
+
+        /** Adds a 'visible' class to an element to trigger a fade-in animation. */
+        const displayScrollElement = (element) => element.classList.add("visible");
+
+        /** Handles the scroll-triggered fade-in animations for elements. */
+        const handleScrollAnimation = () => {
+            scrollElements.forEach((el) => {
+                if (elementInView(el, 1.25)) displayScrollElement(el);
+            });
+        };
+        
+        /** Changes the navbar style based on scroll position. */
+        window.onscroll = function () {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white', 'shadow-md', 'text-slate-800');
+                navbar.classList.remove('text-white', 'bg-black/20');
+            } else {
+                navbar.classList.remove('bg-white', 'shadow-md', 'text-slate-800');
+                navbar.classList.add('text-white', 'bg-black/20');
+            }
+            handleScrollAnimation();
+        };
+
+        /**
+         * Shows a specific page view and hides others. Updates active nav link.
+         * @param {string} viewId - The ID of the section element to show.
+         */
+        function showView(viewId) {
+            document.querySelectorAll('.page-view').forEach(view => view.classList.add('hidden'));
+            document.getElementById(viewId)?.classList.remove('hidden');
+
+            // Determine which nav link should be active
+            let activeNavId = `nav-${viewId.replace('-view', '')}`;
+            const tourDetailViews = ['island-discovery-view', 'goboat-adventure-view', 'national-park-hike-view', 'stargazing-tour-view', 'snorkel-tour-view', 'tour-info-view'];
+            if (tourDetailViews.includes(viewId)) activeNavId = 'nav-tours';
+            if (viewId === 'booking-view') activeNavId = 'nav-glamping';
+            if (viewId === 'menu-view') activeNavId = 'nav-food-stand'; // Keep food stand active for menu
+            
+            // Update active state on nav links
+            document.querySelectorAll('.nav-link').forEach(button => button.classList.toggle('active', button.id === activeNavId));
+            
+            // Scroll to top for new views
+            if (viewId !== 'home-view') window.scrollTo({ top: 0, behavior: 'instant' });
+            
+            // Trigger scroll animations for the new view
+            setTimeout(handleScrollAnimation, 50);
+        }
+
+        /**
+         * Toggles the visibility of an accordion item.
+         * @param {HTMLElement} button - The button element that was clicked.
+         */
+        function toggleAccordion(button) {
+            const content = button.nextElementSibling;
+            const svg = button.querySelector('svg');
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                svg.style.transform = 'rotate(0deg)';
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                svg.style.transform = 'rotate(180deg)';
+            } 
+        }
+
+        /**
+         * Displays a confirmation/message modal.
+         * @param {string} title - The title of the modal.
+         * @param {string} message - The message content of the modal.
+         */
+        function showModal(title, message) {
+            const modal = document.getElementById('confirmation-modal');
+            const modalContent = document.getElementById('modal-content');
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => { modalContent.style.transform = 'scale(1)'; modalContent.style.opacity = '1'; }, 50);
+        }
+
+        /** Hides the confirmation modal. */
+        function hideConfirmation() {
+            const modal = document.getElementById('confirmation-modal');
+            const modalContent = document.getElementById('modal-content');
+            modalContent.style.transform = 'scale(0.95)';    
+            modalContent.style.opacity = '0';
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 200);
+        }
+
+        // =================================================================================
+        // --- E-COMMERCE (MENU & CART) ---
+        // =================================================================================
+
+        /** Renders the entire menu from the 'menu' state variable. */
+        function renderMenu() {
+            const menuContainer = document.getElementById('menu-container');
+            if (!menuContainer) return;
+            menuContainer.innerHTML = '';
+
+            const categories = [...new Set(menu.map(item => item.category))];
+            
+            categories.forEach(category => {
+                const categoryDiv = document.createElement('div');
+                categoryDiv.id = `category-${category.toLowerCase().replace(/\s+/g, '-')}`;
+                
+                const title = document.createElement('h3');
+                title.className = 'text-4xl font-display text-slate-800 border-b pb-4 mb-8';
+                title.textContent = category;
+                categoryDiv.appendChild(title);
+
+                const gridDiv = document.createElement('div');
+                gridDiv.className = 'grid grid-cols-1 md:grid-cols-2 gap-8';
+                
+                menu.filter(item => item.category === category).forEach(item => {
+                    const itemCard = document.createElement('div');
+                    itemCard.className = 'menu-card bg-white rounded-lg shadow-md border border-slate-100 p-6 flex flex-col';
+                    itemCard.innerHTML = `
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-start">
+                                <h4 class="text-2xl font-display text-slate-800 pr-4">${item.name} ${item.gluten ? '<span class="text-sm font-semibold text-orange-600">(G)</span>' : ''}</h4>
+                                <p class="text-xl font-semibold text-slate-700 whitespace-nowrap">$${item.price}</p>
+                            </div>
+                            <p class="text-slate-600 mt-2">${item.description}</p>
+                            <div class="mt-3 pt-3 border-t border-slate-200">
+                                <p class="text-sm text-emerald-800"><strong class="font-semibold">Heritage & Wellness:</strong> ${item.heritageWellness}</p>
+                            </div>
+                        </div>
+                        <div id="menu-controls-${item.id}" class="mt-4 h-10 flex items-center">
+                            <!-- Controls are dynamically rendered -->
+                        </div>
+                    `;
+                    gridDiv.appendChild(itemCard);
+                });
+
+                categoryDiv.appendChild(gridDiv);
+                menuContainer.appendChild(categoryDiv);
+            });
+            renderAllControls();
+        }
+
+        /** Updates the controls (Add/Quantity) for all menu items based on cart state. */
+        function renderAllControls() {
+            menu.forEach(item => {
+                const controlsContainer = document.getElementById(`menu-controls-${item.id}`);
+                if (controlsContainer) {
+                    const cartItem = cart.find(cartEntry => cartEntry.id === item.id);
+                    const quantity = cartItem ? cartItem.quantity : 0;
+                    
+                    // Always render the quantity toggle, styled differently based on quantity
+                    controlsContainer.innerHTML = `
+                        <div class="flex items-center justify-end w-full">
+                            <div class="flex items-center justify-center space-x-2">
+                                <button onclick="updateCartQuantity('${item.id}', -1)" class="p-1 h-9 w-9 rounded-full bg-slate-200 text-slate-700 hover:bg-slate-300 transition-colors flex items-center justify-center font-bold text-xl ${quantity === 0 ? 'opacity-50 cursor-not-allowed' : ''}" ${quantity === 0 ? 'disabled' : ''}>&minus;</button>
+                                <span class="font-bold text-lg text-slate-800 w-8 text-center">${quantity}</span>
+                                <button onclick="updateCartQuantity('${item.id}', 1)" class="p-1 h-9 w-9 rounded-full bg-emerald-500 text-white hover:bg-emerald-600 transition-colors flex items-center justify-center font-bold text-xl">&plus;</button>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        /**
+         * Updates the quantity of an item in the cart. Adds it if it's not present.
+         * Removes if quantity is 0 or less.
+         * @param {string} itemId - The ID of the cart item.
+         * @param {number} change - The amount to change the quantity by (e.g., 1 or -1).
+         */
+        function updateCartQuantity(itemId, change) {
+            let cartItem = cart.find(item => item.id === itemId);
+            const itemInfo = menu.find(item => item.id === itemId);
+
+            if (cartItem) {
+                cartItem.quantity += change;
+                if (cartItem.quantity <= 0) {
+                    cart = cart.filter(item => item.id !== itemId);
+                }
+            } else if (change > 0) { // If item is not in cart and we are adding it for the first time
+                if (itemInfo) {
+                    cart.push({ ...itemInfo, quantity: 1 });
+                    // Show modal only when adding the first item
+                    showModal("Item Added", `${itemInfo.name} has been added to your order.`);
+                }
+            }
+            
+            updateCart();
+            renderAllControls();
+        }
+
+        /** Updates the entire cart UI (modal and nav icon) based on the 'cart' state. */
+        function updateCart() {
+            const cartContainer = document.getElementById('cart-items-container');
+            const cartEmptyMsg = document.getElementById('cart-empty-message');
+            const cartFooter = document.getElementById('cart-footer');
+            const cartCountEl = document.getElementById('cart-count');
+            
+            cartContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartEmptyMsg.classList.remove('hidden');
+                cartFooter.classList.add('hidden');
+                cartCountEl.classList.add('hidden');
+                return;
+            }
+
+            cartEmptyMsg.classList.add('hidden');
+            cartFooter.classList.remove('hidden');
+
+            let subtotal = 0;
+            cart.forEach(item => {
+                const itemEl = document.createElement('div');
+                itemEl.className = 'flex items-center gap-4 border-b pb-2';
+                itemEl.innerHTML = `
+                    <div class="flex-grow">
+                        <p class="font-bold text-slate-800">${item.name}</p>
+                        <p class="text-sm text-slate-500">$${item.price.toFixed(2)}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="updateCartQuantity('${item.id}', -1)" class="p-1 rounded-full hover:bg-red-100 text-slate-500 hover:text-red-500 text-lg">&minus;</button>
+                        <span class="font-bold w-5 text-center">${item.quantity}</span>
+                        <button onclick="updateCartQuantity('${item.id}', 1)" class="p-1 rounded-full hover:bg-emerald-100 text-slate-500 hover:text-emerald-500 text-lg">&plus;</button>
+                    </div>
+                    <p class="font-semibold w-20 text-right">$${(item.price * item.quantity).toFixed(2)}</p>
+                `;
+                cartContainer.appendChild(itemEl);
+                subtotal += item.price * item.quantity;
+            });
+
+            document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('cart-total').textContent = `$${subtotal.toFixed(2)}`;
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCountEl.textContent = totalItems;
+            cartCountEl.classList.remove('hidden');
+        }
+
+        /**
+         * Shows or hides the cart modal with a smooth animation.
+         * @param {boolean} show - True to show, false to hide.
+         */
+        function toggleCart(show) {
+            const modal = document.getElementById('cart-modal');
+            const modalContent = document.getElementById('cart-modal-content');
+            if (show) {
+                updateCart();
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => { modalContent.style.transform = 'scale(1)'; modalContent.style.opacity = '1'; }, 50);
+            } else {
+                modalContent.style.transform = 'scale(0.95)';    
+                modalContent.style.opacity = '0';
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }, 200);
+            }
+        }
+        
+        // =================================================================================
+        // --- API CALLS & FORM SUBMISSIONS ---
+        // =================================================================================
+        
+        /** Fetches menu data from the backend. */
+        /*
+        async function fetchMenu() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/menu`);
+                if (!response.ok) throw new Error(`Network response was not ok: ${response.statusText}`);
+                const data = await response.json();
+                menu = data.menu;
+                renderMenu();
+            } catch (error) {
+                console.error("Failed to fetch menu:", error);
+                document.getElementById('menu-container').innerHTML = `<p class="text-center text-red-500">Could not load menu. Please ensure the backend server is running.</p>`;
+            }
+        }
+        */
+
+        /** Handles the submission of the booking form. */
+        async function handleBookingSubmit(event) {
+            event.preventDefault();
+            
+            const errorDiv = document.getElementById('booking-error');
+            const checkInVal = document.getElementById('check_in_hidden').value;
+            const checkOutVal = document.getElementById('check_out_hidden').value;
+
+            if (!checkInVal || !checkOutVal) {
+                errorDiv.textContent = 'Please select a check-in and check-out date.';
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+
+            // Final availability check before submission
+            for (let d = new Date(checkInVal); d < new Date(checkOutVal); d.setDate(d.getDate() + 1)) {
+                const dateString = d.toISOString().split('T')[0];
+                if (fullyBookedDates.includes(dateString)) {
+                    errorDiv.textContent = `Sorry, ${dateString} is fully booked. Please select different dates.`;
+                    errorDiv.classList.remove('hidden');
+                    return;
+                }
+            }
+            errorDiv.classList.add('hidden');
+
+            const bookingData = {
+                checkIn: checkInVal,
+                checkOut: checkOutVal,
+                numTents: document.getElementById('num_tents_form').value,
+                totalPrice: document.getElementById('total_price_display_form').textContent
+            };
+            try {
+                const response = await fetch(`${API_BASE_URL}/bookings`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(bookingData)
+                });
+                if (!response.ok) throw new Error('Network response was not ok');
+                const result = await response.json();
+                showModal("Reservation Confirmed!", `Your retreat is booked. Total: ${bookingData.totalPrice}. Ref: ${result.bookingId}`);
+                event.target.reset();
+                checkInDate = null;
+                checkOutDate = null;
+                renderCalendar(currentYear, currentMonth);
+                calculateGlampingPrice();
+            } catch (error) {
+                console.error('Booking failed:', error);
+                showModal("Booking Error", "Could not process your booking. Please try again or contact us directly.");
+            }
+        }
+
+        /** Handles the submission of the food order form from the cart. */
+        async function handleOrderSubmit(event) {
+            event.preventDefault();
+            const orderData = {
+                formData: {
+                    name: document.getElementById('order_name').value,
+                    contact: document.getElementById('order_contact').value,
+                },
+                cart: cart.map(item => ({ id: item.id, name: item.name, quantity: item.quantity, price: item.price })),
+                total: document.getElementById('cart-total').textContent.replace('$', '')
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/orders`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(orderData)
+                });
+                if (!response.ok) throw new Error('Network response was not ok');
+                const result = await response.json();
+                showModal("Order Sent!", `Thank you! Your order ID is ${result.orderId}. We will confirm with you shortly.`);
+                event.target.reset();
+                cart = [];
+                updateCart();
+                toggleCart(false);
+                renderAllControls();
+            } catch (error) {
+                console.error('Order submission failed:', error);
+                showModal("Submission Error", "Could not send your order. Please try again.");
+            }
+        }
+        
+        /** Handles submission of the contact form. */
+        async function handleContactSubmit(event) {
+            event.preventDefault();
+            const contactData = {
+                name: document.getElementById('contact_name').value,
+                email: document.getElementById('contact_email').value,
+                message: document.getElementById('contact_message').value
+            };
+            try {
+                const response = await fetch(`${API_BASE_URL}/contact`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(contactData)
+                });
+                if (!response.ok) throw new Error('Network response was not ok');
+                showModal("Message Sent!", "Thank you for reaching out. We will get back to you shortly.");
+                event.target.reset();
+            } catch (error) {
+                console.error('Contact form submission failed:', error);
+                showModal("Error", "Could not send your message. Please try again later.");
+            }
+        }
+        
+        // =================================================================================
+        // --- CALENDAR & BOOKING PRICE LOGIC ---
+        // =================================================================================
+
+        /**
+         * Renders the calendar grid for a given month and year.
+         * @param {number} year - The full year (e.g., 2025).
+         * @param {number} month - The month index (0-11).
+         */
+        function renderCalendar(year, month) {
+            const calendarGrid = document.getElementById('calendar-grid');
+            const monthYearDisplay = document.getElementById('calendar-month-year');
+            calendarGrid.innerHTML = '';
+
+            const firstDay = new Date(year, month).getDay();
+            const daysInMonth = 32 - new Date(year, month, 32).getDate();
+            
+            monthYearDisplay.textContent = `${new Date(year, month).toLocaleString('default', { month: 'long' })} ${year}`;
+
+            // Add day of the week headers
+            const daysOfWeek = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            daysOfWeek.forEach(day => {
+                calendarGrid.innerHTML += `<div class="text-center font-semibold text-slate-500 text-sm">${day}</div>`;
+            });
+
+            // Add blank cells for the start of the month
+            for (let i = 0; i < firstDay; i++) {
+                calendarGrid.innerHTML += `<div></div>`;
+            }
+
+            // Fill in the days of the month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const date = new Date(year, month, day);
+                const dateString = date.toISOString().split('T')[0];
+                const dayCell = document.createElement('button');
+                dayCell.type = 'button';
+                dayCell.textContent = day;
+                dayCell.dataset.date = dateString;
+
+                let classes = 'calendar-day text-center h-10 w-10 rounded-full ';
+                const season = getSeasonForDate(date);
+                let isDisabled = false;
+
+                // Determine if the day is disabled
+                if (date < today || season === 'OFF_SEASON' || fullyBookedDates.includes(dateString)) {
+                    classes += ' off-season-rate';
+                    isDisabled = true;
+                } else {
+                    classes += ` ${season.toLowerCase()}-season-rate hover:ring-2 hover:ring-emerald-400`;
+                }
+
+                // Apply styles for selected dates and date ranges
+                if (checkInDate && date.getTime() === checkInDate.getTime()) {
+                    classes += ' bg-emerald-500 text-white font-bold';
+                } else if (checkOutDate && date.getTime() === checkOutDate.getTime()) {
+                    classes += ' bg-emerald-500 text-white font-bold';
+                } else if (checkInDate && checkOutDate && date > checkInDate && date < checkOutDate) {
+                    classes += ' day-in-range';
+                }
+
+                dayCell.className = classes;
+                if (isDisabled) dayCell.disabled = true;
+                
+                dayCell.addEventListener('click', () => handleDateClick(date));
+                calendarGrid.appendChild(dayCell);
+            }
+        }
+        
+        /**
+         * Handles the logic for when a user clicks on a date in the calendar.
+         * @param {Date} date - The date that was clicked.
+         */
+        function handleDateClick(date) {
+            const errorDiv = document.getElementById('booking-error');
+            errorDiv.classList.add('hidden');
+
+            // Logic to select check-in and check-out dates
+            if (!checkInDate || (checkInDate && checkOutDate)) {
+                checkInDate = date;
+                checkOutDate = null;
+            } else if (date > checkInDate) {
+                checkOutDate = date;
+            } else { // Clicked before check-in date, so reset
+                checkInDate = date;
+                checkOutDate = null;
+            }
+
+            // Update hidden inputs used by the form
+            document.getElementById('check_in_hidden').value = checkInDate ? checkInDate.toISOString().split('T')[0] : '';
+            document.getElementById('check_out_hidden').value = checkOutDate ? checkOutDate.toISOString().split('T')[0] : '';
+
+            renderCalendar(currentYear, currentMonth);
+            calculateGlampingPrice();
+        }
+
+        /**
+         * Determines the pricing season for a given date.
+         * @param {Date} date - The date to check.
+         * @returns {string} The season ('HIGH', 'MID', 'LOW', or 'OFF_SEASON').
+         */
+        function getSeasonForDate(date) {
+            const month = (date.getMonth() + 1).toString().padStart(2, '0');
+            const day = date.getDate().toString().padStart(2, '0');
+            const currentMonthDay = `${month}-${day}`;
+
+            if (isDateInPeriod(currentMonthDay, seasons.OFF_SEASON.start, seasons.OFF_SEASON.end)) return 'OFF_SEASON';
+            if (isDateInPeriod(currentMonthDay, seasons.HIGH_SEASON.start, seasons.HIGH_SEASON.end)) return 'HIGH';
+            if (isDateInPeriod(currentMonthDay, seasons.MID_SEASON_SPRING.start, seasons.MID_SEASON_SPRING.end) || 
+                isDateInPeriod(currentMonthDay, seasons.MID_SEASON_FALL.start, seasons.MID_SEASON_FALL.end)) return 'MID';
+            return 'LOW';
+        }
+        
+        /** Calculates the total glamping price based on selected dates and number of tents. */
+        function calculateGlampingPrice() {
+            const numTents = parseInt(document.getElementById('num_tents_form').value);
+            const errorDiv = document.getElementById('booking-error');
+            errorDiv.classList.add('hidden');
+
+            if (!checkInDate || !checkOutDate) {
+                updatePriceDisplay(0, 0, 0, 0, 0);
+                return;
+            }
+
+            let totalBasePrice = 0;
+            const nights = Math.ceil((checkOutDate - checkInDate) / (1000 * 60 * 60 * 24));
+            if (nights <= 0) {
+                 updatePriceDisplay(0, 0, 0, 0, 0);
+                 return;
+            }
+
+            // Iterate through each night to calculate the price based on its specific season and day of the week
+            let currentDate = new Date(checkInDate);
+            for (let i = 0; i < nights; i++) {
+                const dayOfWeek = currentDate.getDay(); // Sunday is 0, Saturday is 6
+                const isWeekend = (dayOfWeek === 5 || dayOfWeek === 6); // Friday or Saturday
+                const season = getSeasonForDate(currentDate);
+                
+                if (season === 'HIGH') {
+                    totalBasePrice += isWeekend ? TENT_RATES.HIGH.weekend : TENT_RATES.HIGH.weekday;
+                } else if (season === 'MID') {
+                    totalBasePrice += isWeekend ? TENT_RATES.MID.weekend : TENT_RATES.MID.weekday;
+                } else { // LOW season
+                    totalBasePrice += isWeekend ? TENT_RATES.LOW.weekend : TENT_RATES.LOW.weekday;
+                }
+                currentDate.setDate(currentDate.getDate() + 1);
+            }
+            
+            const finalBasePrice = totalBasePrice * numTents;
+            const totalCleaningFee = CLEANING_FEE_PER_TENT * numTents;
+            const subtotal = finalBasePrice + totalCleaningFee;
+            const tax = subtotal * ROOM_TAX_RATE;
+            const total = subtotal + tax;
+            updatePriceDisplay(nights, finalBasePrice, totalCleaningFee, tax, total);
+        }
+
+        /**
+         * Helper to check if a date string 'MM-DD' is within a start/end period.
+         * @param {string} dateStr - The date string to check ('MM-DD').
+         * @param {string} startStr - The start of the period ('MM-DD').
+         * @param {string} endStr - The end of the period ('MM-DD').
+         * @returns {boolean}
+         */
+        function isDateInPeriod(dateStr, startStr, endStr) {
+            if (startStr <= endStr) { // Standard period (e.g., Apr 16 - Jul 31)
+                return dateStr >= startStr && dateStr <= endStr;
+            } else { // Period wraps around the new year (e.g., Dec 15 - Apr 15)
+                return dateStr >= startStr || dateStr <= endStr;
+            }
+        }
+
+        /** Updates the price breakdown display in the UI. */
+        function updatePriceDisplay(nights, base, cleaningFee, tax, total) {
+            document.getElementById('nights_display_form').textContent = nights;
+            document.getElementById('base_price_display_form').textContent = `$${base.toFixed(2)}`;
+            document.getElementById('cleaning_fee_display_form').textContent = `$${cleaningFee.toFixed(2)}`;
+            document.getElementById('tax_display_form').textContent = `$${tax.toFixed(2)}`;
+            document.getElementById('total_price_display_form').textContent = `$${total.toFixed(2)}`;
+        }
+
+        // =================================================================================
+        // --- INITIALIZATION ---
+        // =================================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            showView('home-view');
+
+            // --- Event Listeners ---
+            document.getElementById('contact-form').addEventListener('submit', handleContactSubmit);
+            document.getElementById('booking-form').addEventListener('submit', handleBookingSubmit);
+            document.getElementById('order-form').addEventListener('submit', handleOrderSubmit);
+            
+            // Calendar navigation
+            document.getElementById('prev-month-btn').addEventListener('click', () => {
+                currentMonth--;
+                if (currentMonth < 0) {
+                    currentMonth = 11;
+                    currentYear--;
+                }
+                renderCalendar(currentYear, currentMonth);
+            });
+            document.getElementById('next-month-btn').addEventListener('click', () => {
+                currentMonth++;
+                if (currentMonth > 11) {
+                    currentMonth = 0;
+                    currentYear++;
+                }
+                renderCalendar(currentYear, currentMonth);
+            });
+            document.getElementById('num_tents_form').addEventListener('change', calculateGlampingPrice);
+
+            // Accordion functionality
+            document.querySelectorAll('.accordion-button').forEach(button => {
+                button.addEventListener('click', () => toggleAccordion(button));
+            });
+
+            // --- Initial Page Load Functions ---
+            renderCalendar(currentYear, currentMonth);
+            calculateGlampingPrice();
+            renderMenu(); // Now renders the interactive menu in the correct container
+        });
+    </script>
+</body>
+</html>
+
